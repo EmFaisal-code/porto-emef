@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · Halaman Tidak Ditemukan · EmEF</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ECE4D5">
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('emef-theme');}catch(e){}if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'){d.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#090E1C';}})();</script>
+  <style>
+    :root { --bg:#ECE4D5; --card:#F5EFE4; --ink:#062B8A; --muted:#274388; --line:#CFC2AC; }
+    html[data-theme="dark"] { --bg:#090E1C; --card:#10182C; --ink:#EFE8DA; --muted:#B7C4E0; --line:#223154; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100svh; background:var(--bg); color:var(--ink);
+      font-family:'Work Sans',system-ui,sans-serif;
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    main {
+      width:min(100%, 540px); background:var(--card); border:1px solid var(--line);
+      border-radius:20px; padding:clamp(28px,5vw,44px);
+    }
+    .code { font-family:'IBM Plex Mono',monospace; font-size:0.85rem; color:var(--muted); margin-bottom:10px; }
+    h1 { font-family:'Barlow',sans-serif; font-weight:600; font-size:clamp(2.2rem,6vw,3.1rem); line-height:1.06; letter-spacing:-0.03em; }
+    p { margin-top:16px; color:var(--muted); line-height:1.62; }
+    .actions { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+    a {
+      display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px;
+      border-radius:12px; font-weight:500; text-decoration:none; cursor:pointer;
+    }
+    .primary { background:var(--ink); color:var(--bg); border:1.5px solid var(--ink); }
+    .outline { background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
+    a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+    @media (max-width:520px) { .actions a { width:100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404 · EmEF (@em.n.ef)</p>
+    <h1>Halaman tidak ditemukan.</h1>
+    <p>Tautan yang kamu buka mungkin sudah berpindah atau salah ketik. Kamu bisa kembali ke halaman utama atau langsung buka rilis tools di GitHub.</p>
+    <div class="actions">
+      <a class="primary" href="./">Kembali ke Beranda</a>
+      <a class="outline" href="https://github.com/EmFaisal-code" target="_blank" rel="noopener noreferrer">Lihat GitHub</a>
+    </div>
+  </main>
+</body>
+</html>
