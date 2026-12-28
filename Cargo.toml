@@ -1,0 +1,11 @@
+[package]
+name = "porto-emef"
+version = "1.0.0"
+edition = "2021"
+description = "Lightweight pure-Rust static portfolio generator & preview server for EmEF (@em.n.ef)"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
