@@ -3,7 +3,7 @@
 
 /// Public base URL once deployed (e.g. Some("https://emef.pages.dev") or Some("https://emfaisal-code.github.io/porto-emef")).
 /// Automatically populates canonical URL, absolute og:image, sitemap.xml, and robots.txt.
-pub const SITE_URL: Option<&str> = None;
+pub const SITE_URL: Option<&str> = Some("https://emnef-id.web.app");
 
 /// Optional lightweight privacy-first visitor analytics (zero backend required).
 /// Fill ONE of these when deploying (or activate automatically on Cloudflare Pages):

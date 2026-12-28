@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://emnef-id.web.app/sitemap.xml
