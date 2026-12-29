@@ -32,6 +32,8 @@ pub fn render_app_js() -> String {
   const stagePanel = document.getElementById('hero-stage-panel');
 
   function applyTool(idx, animate) {{
+    const prevIdx = currentToolIdx;
+    const prevTool = DATA.tools[prevIdx];
     const tool = DATA.tools[idx];
     if (!tool || !stageImg) return;
     currentToolIdx = idx;
@@ -84,12 +86,16 @@ pub fn render_app_js() -> String {
     }};
 
     const reduced = isMotionOff();
-    if (animate && !reduced) {{
-      stageImg.classList.add('is-swapping');
-      window.setTimeout(swap, 120);
-    }} else {{
-      swap();
+    const lumaHandled = animate && !reduced && prevIdx !== idx && typeof window.__emefLumaSwap === 'function' && window.__emefLumaSwap(prevTool, tool, swap);
+    if (!lumaHandled) {{
+      if (animate && !reduced) {{
+        stageImg.classList.add('is-swapping');
+        window.setTimeout(swap, 120);
+      }} else {{
+        swap();
+      }}
     }}
+    window.dispatchEvent(new CustomEvent('emef:tool', {{ detail: {{ prevIdx, idx, tool, animate }} }}));
   }}
 
   function applyLang(lang) {{
@@ -120,6 +126,11 @@ pub fn render_app_js() -> String {
     const relCloseBtn = document.getElementById('rel-close');
     if (lbCloseBtn && dict.lb_close) lbCloseBtn.setAttribute('aria-label', dict.lb_close);
     if (relCloseBtn && dict.rel_close) relCloseBtn.setAttribute('aria-label', dict.rel_close);
+    const audioBtn = document.getElementById('audio-deck-toggle');
+    if (audioBtn && dict.audio_open) {{
+      audioBtn.setAttribute('aria-label', dict.audio_open);
+      audioBtn.setAttribute('title', dict.audio_open);
+    }}
     document.querySelectorAll('[data-release-repo]').forEach((el) => {{
       if (dict.rel_btn_hint) el.setAttribute('title', dict.rel_btn_hint);
     }});
@@ -135,6 +146,7 @@ pub fn render_app_js() -> String {
     syncMotionButtons();
 
     applyTool(currentToolIdx, false);
+    window.dispatchEvent(new CustomEvent('emef:lang', {{ detail: {{ lang, dict }} }}));
     try {{
       localStorage.setItem(STORAGE_KEY, lang);
     }} catch (_) {{}}
@@ -191,6 +203,7 @@ pub fn render_app_js() -> String {
       startEngines();
     }}
     syncMotionButtons();
+    window.dispatchEvent(new CustomEvent('emef:motion', {{ detail: {{ off: isMotionOff() }} }}));
     if (persist) {{
       try {{
         localStorage.setItem(MOTION_KEY, mode);
@@ -214,6 +227,7 @@ pub fn render_app_js() -> String {
       if (themeMeta) themeMeta.content = '#ECE4D5';
     }}
     syncThemeButtons();
+    window.dispatchEvent(new CustomEvent('emef:theme', {{ detail: {{ dark: isDark() }} }}));
     if (persist) {{
       try {{
         localStorage.setItem(THEME_KEY, theme);
@@ -223,7 +237,15 @@ pub fn render_app_js() -> String {
 
   themeButtons.forEach((btn) => {{
     btn.addEventListener('click', () => {{
-      applyTheme(isDark() ? 'light' : 'dark', true);
+      const nextTheme = isDark() ? 'light' : 'dark';
+      if (!isMotionOff() && typeof document.startViewTransition === 'function') {{
+        try {{
+          const vt = document.startViewTransition(() => applyTheme(nextTheme, true));
+          vt.finished.catch(() => {{}});
+          return;
+        }} catch (_) {{}}
+      }}
+      applyTheme(nextTheme, true);
     }});
   }});
   syncThemeButtons();
@@ -282,6 +304,7 @@ pub fn render_app_js() -> String {
       copyBtn.classList.add('is-copied');
       copyBtn.textContent = dict.copied_label;
       if (copyStatus) copyStatus.textContent = dict.copied_announce;
+      window.dispatchEvent(new CustomEvent('emef:toast', {{ detail: {{ label: dict.copied_label, sub: email }} }}));
       clearTimeout(copyTimer);
       copyTimer = window.setTimeout(() => {{
         copyBtn.classList.remove('is-copied');

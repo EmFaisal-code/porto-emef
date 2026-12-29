@@ -3,7 +3,6 @@
 use crate::content::{
     text_en as t, CLOUDFLARE_BEACON_TOKEN, GOATCOUNTER_SITE, HERO_TOOLS, SITE_URL,
 };
-use crate::skyline::render_skyline_html;
 
 pub const ICON_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#062B8A"/>
@@ -134,7 +133,6 @@ fn render_analytics_head_tag() -> String {
 
 pub fn render_index_html() -> String {
     let motiq = &HERO_TOOLS[0];
-    let skyline_html = render_skyline_html();
     let analytics_tag = render_analytics_head_tag();
     let (canonical_tag, og_url_tag, og_img_url) = match SITE_URL {
         Some(base) => {
@@ -203,7 +201,7 @@ pub fn render_index_html() -> String {
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=Barlow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="{hero_img}" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/style.css">
 {analytics_tag}
@@ -212,7 +210,41 @@ pub fn render_index_html() -> String {
   <script>(function(){{var d=document.documentElement;d.classList.add('js-ready');var t=null,m=null;try{{t=localStorage.getItem('emef-theme');m=localStorage.getItem('emef-motion');}}catch(e){{}}if(t==='dark'){{d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){{d.dataset.motion='off';d.classList.add('enter-done');}}else{{setTimeout(function(){{d.classList.add('enter-done');}},900);}}}})();</script>
 </head>
 <body id="top">
-{skyline_html}
+  <!-- Hidden SVG Filter Graph for Dynamic Island Gooey Toast (0 WebGL) -->
+  <svg class="svg-defs-hidden" aria-hidden="true">
+    <defs>
+      <filter id="emef-gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+      <filter id="emef-optical">
+        <feTurbulence id="fe-opt-turb" type="fractalNoise" baseFrequency="0.018 0.02" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap id="fe-opt-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 3D Origami Bird Companion (WebGL2 lightweight, auto-pauses when idle or Motion: Off) -->
+  <canvas id="bird-canvas" class="bird-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dynamic Island Gooey Notification Toast (Choreographed Liquid Detach, Alive Meniscus & Retract) -->
+  <div class="gooey-toast" id="gooey-toast" role="status" aria-live="polite" hidden>
+    <div class="gooey-toast-layer" aria-hidden="true">
+      <span class="gooey-toast-pill"></span>
+      <span class="gooey-toast-orb"></span>
+    </div>
+    <span class="gooey-toast-sheen" aria-hidden="true"></span>
+    <div class="gooey-toast-content">
+      <span class="gooey-toast-label" id="gooey-toast-label"></span>
+      <span class="gooey-toast-sub" id="gooey-toast-sub"></span>
+    </div>
+    <span class="gooey-toast-check" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="gooey-check-path" d="M4.5 10.5L8.3 14.3L15.6 6.7"/>
+      </svg>
+    </span>
+  </div>
 
   <a class="skip-link" href="#main" data-i18n="skip_link">{skip_link}</a>
 
@@ -235,6 +267,14 @@ pub fn render_index_html() -> String {
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="audio-btn" id="audio-deck-toggle" aria-expanded="false" aria-controls="audio-popover" aria-label="{audio_open}" title="{audio_open}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+
         <button type="button" class="motion-btn motion-btn--nav" id="motion-toggle" data-motion-toggle aria-pressed="false" aria-label="{motion_to_off}" title="{motion_to_off}">
           <svg class="icon-motion-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12c2.5-4.5 5.5-4.5 8 0s5.5 4.5 8 0"/>
@@ -261,11 +301,105 @@ pub fn render_index_html() -> String {
           <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
         </div>
 
-        <a class="btn btn-primary btn-nav" href="#motiq" data-i18n="nav_cta">{nav_cta}</a>
+        <a class="btn btn-primary btn-nav" href="#motiq" data-magnetic data-roll data-i18n="nav_cta">{nav_cta}</a>
 
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="{menu_open}">
           <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
         </button>
+      </div>
+    </div>
+
+    <!-- Modern Studio Music Player Popover + Live OLED Spectrum (Muted until Play is clicked) -->
+    <div class="audio-popover" id="audio-popover" role="dialog" aria-label="Music player" hidden>
+      <div class="audio-pop-head">
+        <div class="audio-pop-meta">
+          <span class="audio-eq-mini" id="deck-eq-mini" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-pop-idx" id="deck-idx">01 / 25</span>
+          <span class="audio-track-status" id="deck-status" aria-live="polite"></span>
+        </div>
+        <div class="audio-pop-acts">
+          <div class="audio-mode-pill" role="group" aria-label="Visualizer mode">
+            <button type="button" class="audio-mode-btn is-active" data-deck-mode="wave" aria-pressed="true">Wave</button>
+            <button type="button" class="audio-mode-btn" data-deck-mode="fft" aria-pressed="false">FFT</button>
+          </div>
+          <button type="button" class="audio-close-btn" id="audio-close" aria-label="Close music player">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="audio-now">
+        <div class="audio-now-title" id="deck-track-name" title="company - justin bieber">
+          <span class="audio-song-main" id="deck-title-main">company</span><span class="audio-song-sep"> - </span><span class="audio-song-artist" id="deck-title-artist">justin bieber</span>
+        </div>
+        <span class="audio-pop-time" id="deck-beat">0:00 / 0:39</span>
+      </div>
+
+      <div class="audio-wave-box">
+        <canvas id="deck-wave" aria-label="Interactive audio waveform scrubber and live FFT spectrum"></canvas>
+      </div>
+
+      <div class="audio-transport">
+        <button type="button" class="audio-icon-btn audio-shuf-btn" id="deck-shuffle" aria-pressed="false" aria-label="Toggle shuffle" title="Shuffle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+        </button>
+        <button type="button" class="audio-icon-btn" id="deck-prev" aria-label="Previous track" title="Previous">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 5v14"/>
+            <path d="M18 6l-9 6 9 6V6z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button type="button" class="audio-play-btn" id="deck-play" aria-pressed="false" aria-label="Play music">
+          <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6a1 1 0 0 0 1.52.85l10.8-6.8a1 1 0 0 0 0-1.7L8.52 4.35A1 1 0 0 0 7 5.2z"/></svg>
+          <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+          <span class="audio-play-label" id="deck-play-label">Play</span>
+        </button>
+        <button type="button" class="audio-icon-btn" id="deck-next" aria-label="Next track" title="Next">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 5v14"/>
+            <path d="M6 6l9 6-9 6V6z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button type="button" class="audio-icon-btn audio-mute-btn" id="deck-mute" aria-pressed="false" aria-label="Mute audio" title="Mute">
+          <svg class="icon-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg class="icon-vol-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path d="m22 9-6 6M16 9l6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="audio-sliders">
+        <div class="audio-slider-unit">
+          <div class="audio-slider-head">
+            <label for="knob-vol">VOL</label>
+            <output id="knob-vol-val" for="knob-vol">72%</output>
+          </div>
+          <input type="range" class="audio-range" id="knob-vol" min="0" max="100" value="72" aria-label="Volume" style="--val: 72%">
+        </div>
+        <div class="audio-slider-unit">
+          <div class="audio-slider-head">
+            <label for="knob-tone">TONE</label>
+            <output id="knob-tone-val" for="knob-tone">20kHz</output>
+          </div>
+          <input type="range" class="audio-range" id="knob-tone" min="0" max="100" value="100" aria-label="Tone low-pass filter" style="--val: 100%">
+        </div>
+      </div>
+
+      <div class="audio-list-section">
+        <div class="audio-list-head">
+          <span>playlist</span>
+          <span>25 tracks</span>
+        </div>
+        <ul class="audio-playlist" id="deck-playlist" aria-label="Track list"></ul>
       </div>
     </div>
   </header>
@@ -329,7 +463,7 @@ pub fn render_index_html() -> String {
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title" class="hero-title">
+          <h1 id="hero-title" class="hero-title" data-font-lens>
             <span class="line-mask"><span class="line-inner" data-i18n="hero_h1_l1">{hero_h1_l1}</span></span>
             <span class="line-mask"><span class="line-inner" data-i18n="hero_h1_l2">{hero_h1_l2}</span></span>
             <span class="line-mask"><span class="line-inner" data-i18n="hero_h1_l3">{hero_h1_l3}</span></span>
@@ -338,8 +472,8 @@ pub fn render_index_html() -> String {
           <p class="hero-lead enter-fade" data-i18n="hero_lead">{hero_lead}</p>
 
           <div class="hero-actions enter-fade">
-            <a class="btn btn-primary" href="#motiq" data-i18n="hero_cta_primary">{hero_cta_primary}</a>
-            <a class="btn btn-outline" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_tiktok">{hero_cta_tiktok}</a>
+            <a class="btn btn-primary" href="#motiq" data-magnetic data-roll data-perch-target data-i18n="hero_cta_primary">{hero_cta_primary}</a>
+            <a class="btn btn-outline" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer" data-magnetic data-roll data-perch-target data-i18n="hero_cta_tiktok">{hero_cta_tiktok}</a>
           </div>
 
           <div class="hero-links enter-fade" aria-label="Quick links">
@@ -364,6 +498,7 @@ pub fn render_index_html() -> String {
             </div>
 
             <div class="stage-viewport" id="hero-stage-panel" role="tabpanel" aria-labelledby="tab-motiq">
+              <canvas id="luma-stage-canvas" class="luma-stage-canvas" aria-hidden="true"></canvas>
               <button type="button" class="zoom-trigger zoom-trigger--stage" id="stage-zoom-btn" data-zoom-current aria-label="Zoom screenshot: Motiq">
                 <img
                   id="stage-img"
@@ -384,7 +519,7 @@ pub fn render_index_html() -> String {
 
             <div class="stage-foot">
               <span class="stage-specs" id="stage-specs">{motiq_specs}</span>
-              <button type="button" class="stage-ver-btn" id="stage-ver" data-release-repo="Motiq" data-gh-ver="Motiq" title="{rel_btn_hint}">{motiq_ver}</button>
+              <button type="button" class="stage-ver-btn" id="stage-ver" data-timecode data-release-repo="Motiq" data-gh-ver="Motiq" title="{rel_btn_hint}">{motiq_ver}</button>
             </div>
           </div>
 
@@ -451,9 +586,9 @@ pub fn render_index_html() -> String {
             <span data-i18n="about_h2_l1">{about_h2_l1}</span><br>
             <span data-i18n="about_h2_l2">{about_h2_l2}</span>
           </h2>
-          <p class="about-lead"><span data-i18n="about_p1_a">{about_p1_a}</span><a class="text-link" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer">@em.n.ef</a><span data-i18n="about_p1_b">{about_p1_b}</span></p>
-          <p class="about-body" data-i18n="about_p2">{about_p2}</p>
-          <p class="about-body" data-i18n="about_p3">{about_p3}</p>
+          <p class="about-lead" data-word-reveal><span data-i18n="about_p1_a">{about_p1_a}</span><a class="text-link" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer">@em.n.ef</a><span data-i18n="about_p1_b">{about_p1_b}</span></p>
+          <p class="about-body" data-word-reveal data-i18n="about_p2">{about_p2}</p>
+          <p class="about-body" data-word-reveal data-i18n="about_p3">{about_p3}</p>
         </div>
 
         <div class="principles" data-reveal data-reveal-delay="1">
@@ -476,22 +611,22 @@ pub fn render_index_html() -> String {
       </div>
     </section>
 
-    <!-- SECTION 03: FLAGSHIP MOTIQ v1.3.3 (Deep Cobalt Band + Sculptural Light Beam) -->
+    <!-- SECTION 03: FLAGSHIP MOTIQ v1.3.3 (Deep Cobalt Band + Pure CSS @property Beam) -->
     <section class="section section--cobalt" id="motiq" aria-labelledby="motiq-title">
       <div class="band-sheen" aria-hidden="true">
-        <div class="band-beam" id="motiq-beam"></div>
+        <div class="band-beam band-beam--css" id="motiq-beam"></div>
       </div>
       <div class="wrap motiq-grid">
         <div class="motiq-intro" data-reveal>
           <div class="kicker-row">
             <p class="section-kicker section-kicker--inv" data-i18n="motiq_label">{motiq_label}</p>
-            <button type="button" class="ver-pill ver-pill--inv" id="motiq-ver-btn" data-release-repo="Motiq" data-gh-ver="Motiq" title="{rel_btn_hint}">v1.3.3</button>
+            <button type="button" class="ver-pill ver-pill--inv" id="motiq-ver-btn" data-timecode data-release-repo="Motiq" data-gh-ver="Motiq" title="{rel_btn_hint}">v1.3.3</button>
           </div>
-          <h2 id="motiq-title" class="motiq-title">Motiq</h2>
+          <h2 id="motiq-title" class="motiq-title motiq-title--opt">Motiq</h2>
           <p class="motiq-lead" data-i18n="motiq_lead">{motiq_lead}</p>
 
           <div class="action-row">
-            <a class="btn btn-inv-primary" href="https://github.com/EmFaisal-code/Motiq/releases" target="_blank" rel="noopener noreferrer" data-i18n="motiq_cta_dl">{motiq_cta_dl}</a>
+            <a class="btn btn-inv-primary" href="https://github.com/EmFaisal-code/Motiq/releases" target="_blank" rel="noopener noreferrer" data-magnetic data-roll data-i18n="motiq_cta_dl">{motiq_cta_dl}</a>
             <a class="btn btn-inv-outline" href="https://github.com/EmFaisal-code/Motiq" target="_blank" rel="noopener noreferrer" data-i18n="motiq_cta_gh">{motiq_cta_gh}</a>
           </div>
 
@@ -540,6 +675,46 @@ pub fn render_index_html() -> String {
           </li>
         </ol>
       </div>
+
+      <!-- Scroll-Scrubbed Timeline Showcase (0 WebGL · Raw Clip -> ROI Scan -> Deadframe & Warp Interpolate -> Master Export) -->
+      <div class="wrap motiq-scrub-section">
+        <div class="scrub-track" id="scrub-track">
+          <div class="scrub-sticky">
+            <div class="motiq-scrub-card">
+              <div class="scrub-head-bar">
+                <div class="scrub-head-left">
+                  <span class="stage-dot" aria-hidden="true"></span>
+                  <span class="scrub-bar-kicker" data-i18n="scrub_kicker">{scrub_kicker}</span>
+                  <span class="stage-sep" aria-hidden="true">/</span>
+                  <span class="scrub-stage-badge" id="scrub-stage-badge">01 · RAW CLIP</span>
+                </div>
+                <span class="scrub-tc" id="scrub-tc">00:00:00:07 · 24 FPS</span>
+              </div>
+
+              <div class="scrub-canvas-wrap">
+                <canvas id="scrub-canvas" aria-label="Interactive Motiq pipeline timeline from Raw Clip through ROI Scan and Deadframe Warp Interpolation to Master Export"></canvas>
+              </div>
+
+              <div class="scrub-controls">
+                <div class="scrub-steps" role="group" aria-label="Pipeline stages">
+                  <button type="button" class="scrub-step-btn is-active" data-scrub-step="0" aria-pressed="true" data-i18n="scrub_s0">{scrub_s0}</button>
+                  <button type="button" class="scrub-step-btn" data-scrub-step="1" aria-pressed="false" data-i18n="scrub_s1">{scrub_s1}</button>
+                  <button type="button" class="scrub-step-btn" data-scrub-step="2" aria-pressed="false" data-i18n="scrub_s2">{scrub_s2}</button>
+                  <button type="button" class="scrub-step-btn" data-scrub-step="3" aria-pressed="false" data-i18n="scrub_s3">{scrub_s3}</button>
+                  <button type="button" class="scrub-play-btn" id="scrub-play" aria-pressed="false">
+                    <span class="scrub-play-dot" aria-hidden="true"></span>
+                    <span data-scrub-play-text data-i18n="scrub_play">{scrub_play}</span>
+                  </button>
+                </div>
+                <div class="scrub-bar-row">
+                  <input type="range" id="scrub-slider" class="scrub-slider" min="0" max="1000" step="1" value="60" aria-label="Scrub timeline playhead">
+                  <p class="scrub-note" id="scrub-note" data-i18n="scrub_note_init">{scrub_note_init}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 04: TOOLS & EKSTENSI LAINNYA -->
@@ -553,16 +728,45 @@ pub fn render_index_html() -> String {
           <p class="section-lead" data-i18n="tools_lead">{tools_lead}</p>
         </div>
 
+        <!-- Momentum 3D Curved Gallery (0 WebGL · Drag Inertia + Velocity Skew) -->
+        <div class="tgal-wrap" data-reveal>
+          <div class="tgal-stage" id="tools-gal-stage" tabindex="0" aria-label="3D curved tools showcase, drag or use arrow keys">
+            <a class="tgal-card" href="#motiq">
+              <img src="assets/img/motiq-detect-frame.webp" alt="Motiq v1.3.3" width="2069" height="1333" loading="lazy" decoding="async">
+              <span class="tgal-cap"><span class="tgal-num">01 · v1.3.3</span><strong>Motiq</strong></span>
+            </a>
+            <a class="tgal-card" href="#schwi">
+              <img src="assets/img/schwi-v2-tools.webp" alt="Schwi v2 v3.2.1" width="580" height="712" loading="lazy" decoding="async">
+              <span class="tgal-cap"><span class="tgal-num">02 · v3.2.1</span><strong>Schwi v2</strong></span>
+            </a>
+            <a class="tgal-card" href="#kurv">
+              <img src="assets/img/kurv-parametric-curves.webp" alt="Kurv v1.0.1" width="573" height="814" loading="lazy" decoding="async">
+              <span class="tgal-cap"><span class="tgal-num">03 · v1.0.1</span><strong>Kurv</strong></span>
+            </a>
+            <a class="tgal-card" href="#studio-download">
+              <img src="assets/img/studio-download-analyzer.webp" alt="Studio Download v2.0" width="1360" height="1011" loading="lazy" decoding="async">
+              <span class="tgal-cap"><span class="tgal-num">04 · v2.0</span><strong>Studio Download</strong></span>
+            </a>
+          </div>
+          <div class="tgal-bar">
+            <div class="tgal-nav">
+              <button type="button" class="tgal-btn" id="tgal-prev" aria-label="Previous tool">←</button>
+              <button type="button" class="tgal-btn" id="tgal-next" aria-label="Next tool">→</button>
+            </div>
+            <span class="tgal-count" id="tgal-count">01 / 04</span>
+          </div>
+        </div>
+
         <div class="tools-pair">
           <!-- Schwi v2 (v3.2.1) -->
           <article class="tool-card" id="schwi" data-reveal>
             <div class="tool-card-top">
               <span class="tool-meta" data-i18n="schwi_meta">{schwi_meta}</span>
-              <button type="button" class="ver-pill" data-release-repo="Schwi-v2" data-gh-ver="Schwi-v2" title="{rel_btn_hint}">v3.2.1</button>
+              <button type="button" class="ver-pill" data-timecode data-release-repo="Schwi-v2" data-gh-ver="Schwi-v2" title="{rel_btn_hint}">v3.2.1</button>
             </div>
 
-            <div class="tool-card-body">
-              <div class="tool-bezel tool-bezel--portrait">
+            <div class="tool-card-body tool-card-body--split" data-split-container data-split-default="42" data-split-min="32" data-split-max="56">
+              <div class="tool-bezel tool-bezel--portrait lg-host" data-liquid-glass data-lg-radius="14">
                 <button type="button" class="zoom-trigger" data-zoom-index="1" aria-label="Zoom screenshot: Schwi v2">
                   <img
                     src="assets/img/schwi-v2-tools.webp"
@@ -577,6 +781,8 @@ pub fn render_index_html() -> String {
                   </span>
                 </button>
               </div>
+
+              <div class="sd-split-gutter" id="schwi-split-gutter" data-split-gutter role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize Schwi v2 preview and details" aria-valuemin="32" aria-valuemax="56" aria-valuenow="42"></div>
 
               <div class="tool-info">
                 <h3>Schwi v2</h3>
@@ -606,11 +812,17 @@ pub fn render_index_html() -> String {
           <article class="tool-card" id="kurv" data-reveal data-reveal-delay="1">
             <div class="tool-card-top">
               <span class="tool-meta" data-i18n="kurv_meta">{kurv_meta}</span>
-              <button type="button" class="ver-pill" data-release-repo="Kurv" data-gh-ver="Kurv" title="{rel_btn_hint}">v1.0.1</button>
+              <div class="kurv-top-right">
+                <div class="kurv-mode-switch" role="group" aria-label="Kurv preview mode">
+                  <button type="button" class="kurv-mode-btn is-active" data-kurv-view="shot" aria-pressed="true" data-i18n="kurv_tab_shot">{kurv_tab_shot}</button>
+                  <button type="button" class="kurv-mode-btn" data-kurv-view="live" aria-pressed="false" data-i18n="kurv_tab_live">{kurv_tab_live}</button>
+                </div>
+                <button type="button" class="ver-pill" data-timecode data-release-repo="Kurv" data-gh-ver="Kurv" title="{rel_btn_hint}">v1.0.1</button>
+              </div>
             </div>
 
-            <div class="tool-card-body">
-              <div class="tool-bezel tool-bezel--kurv">
+            <div class="tool-card-body tool-card-body--split" id="kurv-shot-panel" data-split-container data-split-default="42" data-split-min="32" data-split-max="56">
+              <div class="tool-bezel tool-bezel--kurv lg-host" data-liquid-glass data-lg-radius="14">
                 <button type="button" class="zoom-trigger" data-zoom-index="2" aria-label="Zoom screenshot: Kurv">
                   <img
                     src="assets/img/kurv-parametric-curves.webp"
@@ -625,6 +837,8 @@ pub fn render_index_html() -> String {
                   </span>
                 </button>
               </div>
+
+              <div class="sd-split-gutter" id="kurv-split-gutter" data-split-gutter role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize Kurv preview and details" aria-valuemin="32" aria-valuemax="56" aria-valuenow="42"></div>
 
               <div class="tool-info">
                 <h3>Kurv</h3>
@@ -641,6 +855,31 @@ pub fn render_index_html() -> String {
               </div>
             </div>
 
+            <div class="kurv-live-panel" id="kurv-live-panel" hidden>
+              <div class="mk-presets" role="group" aria-label="Curve presets">
+                <button type="button" class="mk-preset is-active" data-mk-curve="0.22,1,0.36,1" aria-pressed="true" data-i18n="kurv_p_ease">{kurv_p_ease}</button>
+                <button type="button" class="mk-preset" data-mk-curve="0.86,0,0.07,1" aria-pressed="false" data-i18n="kurv_p_whip">{kurv_p_whip}</button>
+                <button type="button" class="mk-preset" data-mk-curve="0.34,1.56,0.64,1" aria-pressed="false" data-i18n="kurv_p_over">{kurv_p_over}</button>
+                <button type="button" class="mk-preset" data-mk-curve="0.68,-0.55,0.27,1.55" aria-pressed="false" data-i18n="kurv_p_elastic">{kurv_p_elastic}</button>
+              </div>
+              <div class="mk-grid">
+                <div class="mk-graph-box">
+                  <canvas id="mk-graph" aria-label="Interactive cubic-bezier curve graph"></canvas>
+                </div>
+                <div class="mk-preview-col">
+                  <div class="mk-track"><span class="mk-ball" id="mk-ball" aria-hidden="true"></span></div>
+                  <canvas id="mk-speed" class="mk-speed" aria-label="Curve velocity speed graph"></canvas>
+                  <div class="mk-code-row">
+                    <code id="mk-css-out">cubic-bezier(0.22, 1.00, 0.36, 1.00)</code>
+                  </div>
+                  <div class="mk-btns">
+                    <button type="button" class="mk-btn" id="mk-replay" data-i18n="kurv_replay">{kurv_replay}</button>
+                    <button type="button" class="mk-btn mk-btn--primary" id="mk-copy" data-i18n="kurv_copy_css">{kurv_copy_css}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="tool-card-foot">
               <p class="tool-note" data-i18n="kurv_note">{kurv_note}</p>
               <div class="action-row">
@@ -651,9 +890,9 @@ pub fn render_index_html() -> String {
           </article>
         </div>
 
-        <!-- Studio Download v2.0 (Full-Width Horizontal Showcase) -->
-        <article class="tool-wide" id="studio-download" data-reveal>
-          <div class="tool-bezel tool-bezel--landscape">
+        <!-- Studio Download v2.0 (Resizable Split-Pane Horizontal Showcase) -->
+        <article class="tool-wide" id="studio-download" data-reveal data-split-container data-split-default="49" data-split-min="30" data-split-max="68">
+          <div class="tool-bezel tool-bezel--landscape lg-host" data-liquid-glass data-lg-radius="14">
             <button type="button" class="zoom-trigger" data-zoom-index="3" aria-label="Zoom screenshot: Studio Download">
               <img
                 src="assets/img/studio-download-analyzer.webp"
@@ -669,10 +908,12 @@ pub fn render_index_html() -> String {
             </button>
           </div>
 
+          <div class="sd-split-gutter" id="sd-split-gutter" data-split-gutter role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize Studio Download preview and details" aria-valuemin="30" aria-valuemax="68" aria-valuenow="49"></div>
+
           <div class="tool-wide-content">
             <div class="tool-card-top tool-card-top--bare">
               <span class="tool-meta" data-i18n="sd_meta">{sd_meta}</span>
-              <button type="button" class="ver-pill" data-release-repo="Studio-Download" data-gh-ver="Studio-Download" title="{rel_btn_hint}">v2.0</button>
+              <button type="button" class="ver-pill" data-timecode data-release-repo="Studio-Download" data-gh-ver="Studio-Download" title="{rel_btn_hint}">v2.0</button>
             </div>
             <h3>Studio Download</h3>
             <p class="tool-desc" data-i18n="sd_desc">{sd_desc}</p>
@@ -713,10 +954,10 @@ pub fn render_index_html() -> String {
       </div>
     </section>
 
-    <!-- SECTION 05: HARU SQUAD (Single Clean Cobalt Panel + Sculptural Light Beam) -->
+    <!-- SECTION 05: HARU SQUAD (Holographic 3D Specular Foil Card · 0 WebGL) -->
     <section class="section section--tight" id="squad" aria-labelledby="squad-title">
       <div class="wrap">
-        <div class="squad-panel">
+        <div class="squad-panel" data-holo-card>
           <div class="band-sheen" aria-hidden="true">
             <div class="band-beam band-beam--squad" id="squad-beam"></div>
           </div>
@@ -729,7 +970,7 @@ pub fn render_index_html() -> String {
           <div class="squad-action">
             <p class="squad-invite-label" data-i18n="squad_invite_label">{squad_invite_label}</p>
             <p class="squad-code">discord.gg/ezgQHaHWdf</p>
-            <a class="btn btn-inv-primary" href="https://discord.gg/ezgQHaHWdf" target="_blank" rel="noopener noreferrer" data-i18n="squad_cta">{squad_cta}</a>
+            <a class="btn btn-inv-primary" href="https://discord.gg/ezgQHaHWdf" target="_blank" rel="noopener noreferrer" data-magnetic data-roll data-i18n="squad_cta">{squad_cta}</a>
           </div>
         </div>
       </div>
@@ -748,7 +989,7 @@ pub fn render_index_html() -> String {
           </h2>
           <p class="section-lead" data-i18n="contact_lead">{contact_lead}</p>
           <div class="action-row">
-            <a class="btn btn-primary" href="mailto:emfaisal.work@gmail.com" data-i18n="contact_cta_email">{contact_cta_email}</a>
+            <a class="btn btn-primary" href="mailto:emfaisal.work@gmail.com" data-magnetic data-roll data-i18n="contact_cta_email">{contact_cta_email}</a>
             <a class="btn btn-outline" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer" data-i18n="contact_cta_tiktok">{contact_cta_tiktok}</a>
           </div>
         </div>
@@ -789,7 +1030,10 @@ pub fn render_index_html() -> String {
       <p class="sr-only" id="copy-status" aria-live="polite"></p>
 
       <div class="close-wordmark">
-        <span class="wordmark-giant" id="wordmark-giant" aria-hidden="true">EmEF</span>
+        <div class="wordmark-ascii-wrap" id="wordmark-ascii-wrap">
+          <span class="wordmark-giant" id="wordmark-giant" aria-hidden="true">EmEF</span>
+          <canvas id="ascii-wordmark" class="ascii-wordmark" aria-hidden="true"></canvas>
+        </div>
         <div class="wordmark-meta">
           <p data-i18n="footer_tagline_1">{footer_tagline_1}</p>
           <p class="wordmark-tools">Motiq · Schwi v2 · Kurv · Studio Download</p>
@@ -809,6 +1053,35 @@ pub fn render_index_html() -> String {
       </div>
     </div>
   </footer>
+
+  <!-- Batch 1 Audio-Reactive Timeline & Beat Visualizer Dock (Appears ONLY while music is playing) -->
+  <aside class="beat-viz-dock" id="beat-viz-dock" aria-label="Audio-reactive timeline and beat visualizer" hidden>
+    <div class="beat-viz-head">
+      <div class="beat-viz-left">
+        <span class="beat-viz-dot" aria-hidden="true"></span>
+        <span class="beat-viz-title" id="beat-viz-track">company - justin bieber</span>
+        <span class="stage-sep" aria-hidden="true">/</span>
+        <span class="beat-viz-readout" id="beat-viz-readout">0:00 / 0:39</span>
+      </div>
+      <div class="beat-viz-acts">
+        <button type="button" class="beat-viz-btn beat-viz-btn--icon" id="beat-viz-prev" aria-label="Previous track" title="Previous">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6V6z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="beat-viz-btn beat-viz-btn--icon" id="beat-viz-next" aria-label="Next track" title="Next">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 5v14"/><path d="M6 6l9 6-9 6V6z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="beat-viz-btn" id="beat-viz-deck" aria-label="Toggle music playlist">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Playlist</span>
+        </button>
+        <button type="button" class="beat-viz-btn beat-viz-btn--pause" id="beat-viz-pause" aria-label="Pause music">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" rx="1.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.2"/></svg>
+          <span>Pause</span>
+        </button>
+      </div>
+    </div>
+    <canvas id="beat-viz-canvas" class="beat-viz-canvas" aria-label="Live 64-bar audio spectrum and oscilloscope timeline"></canvas>
+  </aside>
 
   <!-- Full-Resolution Screenshot Lightbox Modal -->
   <div class="modal-overlay" id="lightbox" hidden>
@@ -869,6 +1142,7 @@ pub fn render_index_html() -> String {
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <script src="assets/app.js" defer></script>
+  <script type="module" src="assets/js/fx.js"></script>
 </body>
 </html>
 "##,
@@ -876,7 +1150,6 @@ pub fn render_index_html() -> String {
         og_url_tag = og_url_tag,
         og_img_url = og_img_url,
         canonical_tag = canonical_tag,
-        skyline_html = skyline_html,
         analytics_tag = analytics_tag,
         hero_img = motiq.img,
         hero_alt = motiq.alt_en,
@@ -986,6 +1259,22 @@ pub fn render_index_html() -> String {
         kurv_note = t("kurv_note"),
         kurv_cta_dl = t("kurv_cta_dl"),
         kurv_cta_gh = t("kurv_cta_gh"),
+        kurv_tab_shot = t("kurv_tab_shot"),
+        kurv_tab_live = t("kurv_tab_live"),
+        kurv_p_ease = t("kurv_p_ease"),
+        kurv_p_whip = t("kurv_p_whip"),
+        kurv_p_over = t("kurv_p_over"),
+        kurv_p_elastic = t("kurv_p_elastic"),
+        kurv_replay = t("kurv_replay"),
+        kurv_copy_css = t("kurv_copy_css"),
+        audio_open = t("audio_open"),
+        scrub_kicker = t("scrub_kicker"),
+        scrub_s0 = t("scrub_s0"),
+        scrub_s1 = t("scrub_s1"),
+        scrub_s2 = t("scrub_s2"),
+        scrub_s3 = t("scrub_s3"),
+        scrub_play = t("scrub_play"),
+        scrub_note_init = t("scrub_note_init"),
         sd_meta = t("sd_meta"),
         sd_desc = t("sd_desc"),
         sdf_1_t = t("sdf_1_t"),

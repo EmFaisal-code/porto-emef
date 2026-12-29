@@ -1,0 +1,298 @@
+/* ==========================================================================
+   EmEF Creative Lab — Batch 3 Dedicated Styles
+   Includes CSS @property Houdini animated conic border + View Transitions
+   ========================================================================== */
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinBeam {
+  to { --beam-angle: 360deg; }
+}
+
+/* 01. S_DissolveLuma */
+.luma-controls {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+}
+
+.luma-stage {
+  position: relative; width: 100%; aspect-ratio: 1600 / 1029;
+  border-radius: 16px; overflow: hidden;
+  background: #0B132B; border: 1.5px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.luma-stage canvas {
+  display: block; width: 100%; height: 100%;
+}
+
+/* 02. Interactive Mini-Kurv */
+.kurv-presets {
+  display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+  border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.kurv-lab-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px; margin-bottom: 22px;
+}
+
+.kurv-graph-wrap {
+  display: grid; gap: 12px;
+}
+
+#kurv-graph {
+  width: 100%; aspect-ratio: 4 / 3; display: block;
+  border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+  touch-action: none; cursor: crosshair;
+}
+
+.kurv-readout {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+
+.kurv-preview-wrap {
+  display: grid; gap: 14px; align-content: start;
+}
+
+.kurv-stage-box {
+  position: relative; height: 92px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line);
+  display: flex; align-items: center; padding: 0 28px;
+}
+
+.kurv-track-line {
+  position: absolute; left: 28px; right: 28px; height: 2px;
+  background: var(--line);
+}
+
+.kurv-puck {
+  position: relative; z-index: 2; width: 42px; height: 42px;
+  border-radius: 11px; background: var(--ink); color: var(--bg);
+  display: grid; place-items: center; font-size: 1.1rem;
+  will-change: transform;
+}
+
+.kurv-ghost {
+  position: absolute; left: 28px; width: 42px; height: 42px;
+  border-radius: 11px; border: 1.5px dashed var(--accent); opacity: 0.35;
+  will-change: transform; pointer-events: none;
+}
+
+.kurv-scale-box {
+  height: 92px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+  display: grid; place-items: center; overflow: hidden;
+}
+
+.kurv-scale-card {
+  padding: 10px 18px; border-radius: 10px; background: var(--surface-tint);
+  border: 1px solid var(--line); display: inline-flex; gap: 12px; align-items: center;
+  font-size: 0.86rem; will-change: transform;
+}
+
+.kurv-speed-wrap {
+  padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+  display: grid; gap: 8px;
+}
+
+.kurv-mini-label {
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+}
+
+#kurv-speed-canvas {
+  width: 100%; height: 84px; display: block;
+}
+
+/* 04. Gravity DOM Sandbox */
+.gravity-arena {
+  position: relative; width: 100%; height: clamp(320px, 44vw, 430px);
+  border-radius: 16px; background: var(--bg); border: 1.5px dashed var(--line);
+  overflow: hidden; margin-bottom: 22px; user-select: none; touch-action: none;
+}
+
+.phys-pill {
+  position: absolute; left: 0; top: 0;
+  padding: 11px 18px; border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.94rem;
+  white-space: nowrap; cursor: grab; will-change: transform;
+  box-shadow: 0 6px 14px -8px rgba(6, 43, 138, 0.2);
+}
+
+.phys-pill:active { cursor: grabbing; }
+.phys-pill--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.phys-pill--accent { background: var(--accent); color: #F8F4EC; border-color: var(--accent); }
+
+/* 05. Verlet Rope Stage */
+.canvas-stage--rope {
+  height: clamp(340px, 46vw, 430px);
+}
+.canvas-stage--rope canvas {
+  touch-action: none; cursor: grab;
+}
+.canvas-stage--rope.is-cut-mode canvas {
+  cursor: crosshair;
+}
+
+/* 06. Native Browser APIs */
+.native-block {
+  padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line);
+}
+.native-block:first-of-type { margin-top: 0; }
+
+.native-subhead {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+
+.native-subhead h3 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.12rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 6A. View Transitions API */
+.vt-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+
+.vt-card {
+  display: grid; gap: 6px; text-align: left;
+  padding: 18px; border-radius: 14px;
+  background: var(--bg); border: 1.5px solid var(--line); color: var(--ink);
+  transition: border-color 140ms var(--ease);
+}
+.vt-card:hover { border-color: var(--ink); }
+.vt-ver { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.vt-card strong { font-family: var(--font-display); font-size: 1.18rem; }
+.vt-card span:last-child { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+
+.vt-detail {
+  padding: clamp(20px, 3vw, 32px); border-radius: 18px;
+  background: var(--ink); color: var(--bg);
+  display: grid; gap: 14px;
+}
+.vt-detail-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+}
+.vt-detail h4 {
+  font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05;
+}
+.vt-detail p { max-width: 64ch; opacity: 0.88; }
+.vt-detail .vt-close {
+  min-height: 40px; padding: 0 16px; border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-weight: 600; font-size: 0.86rem;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+/* 6B. Infinite Spatial Canvas */
+.spatial-tools { display: flex; align-items: center; gap: 8px; }
+
+.spatial-viewport {
+  position: relative; width: 100%; height: 340px;
+  border-radius: 16px; overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  border: 1px solid var(--line);
+  cursor: grab; user-select: none; touch-action: none;
+}
+.spatial-viewport:active { cursor: grabbing; }
+
+.spatial-world {
+  position: absolute; left: 0; top: 0; width: 1120px; height: 500px;
+  transform-origin: 0 0; will-change: transform;
+}
+
+.spatial-wires {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.spatial-wires path {
+  fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 6 5; opacity: 0.65;
+}
+
+.sp-node {
+  position: absolute; width: 220px; padding: 14px 16px; border-radius: 14px;
+  background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
+  box-shadow: 0 8px 20px -10px rgba(6, 43, 138, 0.22);
+}
+.sp-node--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sp-node--accent { border-color: var(--accent); }
+.sp-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.68rem;
+  opacity: 0.72; margin-bottom: 4px;
+}
+.sp-node strong { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 4px; }
+.sp-node p { font-size: 0.8rem; line-height: 1.42; opacity: 0.86; }
+
+/* 6C. Pure CSS @property Houdini Border Beam + mix-blend-mode: difference */
+.houdini-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+
+.beam-card {
+  position: relative; padding: 2.5px; border-radius: 16px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    var(--accent) 295deg,
+    var(--ink) 335deg,
+    transparent 360deg
+  );
+  animation: spinBeam 3.6s linear infinite;
+}
+
+.beam-card-inner {
+  height: 100%; padding: 22px; border-radius: 14px;
+  background: var(--bg); display: grid; gap: 8px;
+}
+.beam-card-inner h4 { font-family: var(--font-display); font-size: 1.18rem; }
+.beam-card-inner p { font-size: 0.88rem; color: var(--muted); }
+
+.diff-card {
+  position: relative; min-height: 156px; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  background: #ECE4D5; cursor: crosshair;
+}
+.diff-split {
+  position: absolute; inset: 0 0 0 50%; background: #062B8A;
+}
+.diff-orb {
+  position: absolute; width: 92px; height: 92px; border-radius: 50%;
+  background: #FFFFFF; mix-blend-mode: difference;
+  pointer-events: none; transform: translate(-50%, -50%);
+  left: 50%; top: 50%;
+}
+.diff-text {
+  position: relative; z-index: 2;
+  font-family: var(--font-display); font-weight: 900; font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  letter-spacing: -0.02em; color: #FFFFFF; mix-blend-mode: difference;
+  pointer-events: none;
+}
+.diff-hint {
+  position: absolute; bottom: 10px; left: 12px; z-index: 3;
+  font-family: var(--font-mono); font-size: 0.7rem;
+  color: #FFFFFF; mix-blend-mode: difference; pointer-events: none;
+}
+
+html[data-motion="off"] .beam-card { animation: none !important; }
+
+@media (max-width: 900px) {
+  .kurv-lab-grid, .houdini-row { grid-template-columns: 1fr; }
+  .vt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .vt-grid { grid-template-columns: 1fr; }
+}

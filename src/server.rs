@@ -19,6 +19,10 @@ fn mime_type(path: &Path) -> &'static str {
         "xml" => "application/xml; charset=utf-8",
         "txt" => "text/plain; charset=utf-8",
         "ico" => "image/x-icon",
+        "m4a" | "mp4" => "audio/mp4",
+        "mp3" => "audio/mpeg",
+        "ogg" => "audio/ogg",
+        "wav" => "audio/wav",
         _ => "application/octet-stream",
     }
 }
@@ -61,12 +65,44 @@ fn handle_client(mut stream: TcpStream, root: PathBuf) {
         target = target.join("index.html");
     }
 
+    let range_header = req
+        .lines()
+        .find(|l| l.to_ascii_lowercase().starts_with("range:"))
+        .and_then(|l| l.split_once(':'))
+        .map(|(_, v)| v.trim().to_string());
+
     match fs::read(&target) {
         Ok(bytes) => {
             let ct = mime_type(&target);
+            let total = bytes.len();
+            if let Some(rh) = range_header {
+                if let Some(spec) = rh.strip_prefix("bytes=") {
+                    if let Some((s_str, e_str)) = spec.split_once('-') {
+                        let start = s_str.parse::<usize>().ok();
+                        let end = if e_str.is_empty() {
+                            Some(total.saturating_sub(1))
+                        } else {
+                            e_str.parse::<usize>().ok().map(|e| e.min(total.saturating_sub(1)))
+                        };
+                        if let (Some(st), Some(en)) = (start, end) {
+                            if st <= en && st < total {
+                                let slice = &bytes[st..=en];
+                                let header = format!(
+                                    "HTTP/1.1 206 Partial Content\r\nContent-Type: {ct}\r\nAccept-Ranges: bytes\r\nContent-Range: bytes {st}-{en}/{total}\r\nContent-Length: {}\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n",
+                                    slice.len()
+                                );
+                                let _ = stream.write_all(header.as_bytes());
+                                if method == "GET" {
+                                    let _ = stream.write_all(slice);
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
             let header = format!(
-                "HTTP/1.1 200 OK\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n",
-                bytes.len()
+                "HTTP/1.1 200 OK\r\nContent-Type: {ct}\r\nAccept-Ranges: bytes\r\nContent-Length: {total}\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"
             );
             let _ = stream.write_all(header.as_bytes());
             if method == "GET" {

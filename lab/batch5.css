@@ -1,0 +1,432 @@
+/* ==========================================================================
+   EmEF Creative Lab - Batch 5 Styles
+   Liquid Glass 3D, Scroll-Scrub Timeline, Dynamic Island Gooey SVG,
+   Momentum 3D Curved Gallery, Hardware Audio Deck, Holo Foil Cards, ASCII
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+/* Single-row navbar polish for 8 links + 3 controls */
+.lab-links { gap: 10px; font-size: 0.78rem; white-space: nowrap; }
+.lab-controls { flex-wrap: nowrap; gap: 6px; }
+@media (max-width: 1220px) { .lab-links { display: none; } }
+
+/* 01. 3D Liquid Glass Interactive Stage */
+.lg-controls-grid {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.lg-controls-grid .mode-switch { margin-bottom: 0; }
+#exp-ascii .mode-switch--inv { margin-bottom: 16px; }
+.lg-slider-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink);
+}
+.lg-slider-pill input[type="range"] { width: 112px; accent-color: var(--ink); }
+.lg-slider-pill output { min-width: 40px; text-align: right; font-weight: 600; }
+
+.lg-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 50vw, 520px);
+  border-radius: 22px;
+  border: 1.5px solid var(--line);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(45, 114, 255, 0.14), transparent 52%),
+    radial-gradient(circle at 82% 84%, rgba(6, 43, 138, 0.12), transparent 50%),
+    var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  margin-bottom: 20px;
+}
+.lg-stage:active { cursor: grabbing; }
+
+.lg-shadow {
+  position: absolute;
+  width: min(80%, 620px);
+  aspect-ratio: 1600 / 1029;
+  background: radial-gradient(ellipse at center, rgba(6, 22, 68, 0.65) 0%, rgba(6, 22, 68, 0.18) 58%, transparent 78%);
+  filter: blur(26px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.lg-card {
+  position: relative;
+  z-index: 2;
+  width: min(82%, 640px);
+  aspect-ratio: 1600 / 1029;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.lg-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lg-card.is-grabbed { cursor: grabbing; }
+
+.lg-stage-hud {
+  position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.lg-stage-hud .stage-badge {
+  position: static;
+  pointer-events: none;
+}
+
+/* 02. Apple-Style Scroll-Scrubbed Timeline */
+.scrub-track {
+  position: relative;
+  height: 195vh;
+  margin-top: 14px;
+}
+.scrub-sticky {
+  position: sticky;
+  top: 86px;
+}
+.scrub-frame-box {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: #070E22;
+  box-shadow: 0 22px 48px -20px rgba(6, 20, 62, 0.4);
+}
+.scrub-frame-box canvas { display: block; width: 100%; height: 100%; }
+
+.scrub-top-hud {
+  position: absolute; top: 14px; left: 16px; right: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.scrub-pill {
+  font-family: var(--font-mono); font-size: 0.74rem;
+  padding: 5px 10px; border-radius: 8px;
+  background: rgba(6, 14, 38, 0.8); color: #F5EFE4;
+  border: 1px solid rgba(190, 214, 255, 0.25);
+}
+
+.scrub-controls {
+  display: grid; gap: 12px; margin: 14px auto 0; max-width: 860px;
+  padding: 14px 16px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.scrub-bar-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.scrub-bar-row input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.scrub-note { font-size: 0.88rem; color: var(--muted); }
+
+/* 03. Dynamic Island Gooey Morph + SVG Optical Filter */
+.svg-defs-hidden { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.gooey-stage {
+  position: relative;
+  height: 178px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  margin: 16px 0 12px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.gooey-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  filter: url(#emef-gooey);
+}
+
+.gooey-island {
+  position: relative;
+  z-index: 2;
+  min-width: 178px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #07122D;
+  color: #F5EFE4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: min-width 0.48s cubic-bezier(0.22, 1.25, 0.36, 1), height 0.4s ease;
+}
+.gooey-stage[data-mode="music"] .gooey-island { min-width: 248px; height: 56px; }
+.gooey-stage[data-mode="export"] .gooey-island { min-width: 232px; height: 56px; }
+.gooey-stage[data-mode="copied"] .gooey-island { min-width: 240px; height: 50px; }
+
+.gooey-orb {
+  position: absolute;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #062B8A;
+  color: #F5EFE4;
+  border: none;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.56s cubic-bezier(0.22, 1.22, 0.36, 1);
+}
+.gooey-orb.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.gooey-overlay-text {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #F5EFE4;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.gooey-sub {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(112, 181, 255, 0.22); color: #9ED0FF;
+}
+
+.svg-opt-box {
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+}
+.svg-opt-display {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.4vw, 3.7rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  filter: url(#emef-optical);
+  user-select: text;
+}
+
+/* 04. Momentum 3D Curved Gallery */
+.gal-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 410px);
+  perspective: 1100px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1.5px solid rgba(190, 214, 255, 0.2);
+  background: radial-gradient(circle at 50% 45%, rgba(28, 72, 178, 0.24), #070E22 72%);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  margin-bottom: 18px;
+}
+.gal-stage.is-dragging { cursor: grabbing; }
+
+.gal-card {
+  position: absolute;
+  width: clamp(220px, 29vw, 315px);
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(195, 218, 255, 0.24);
+  background: #0D1836;
+  color: #F5EFE4;
+  box-shadow: 0 22px 44px -16px rgba(2, 6, 20, 0.72);
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+.gal-card.is-center {
+  border-color: rgba(130, 188, 255, 0.78);
+  box-shadow: 0 28px 60px -16px rgba(6, 43, 138, 0.75);
+}
+.gal-card img {
+  width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+}
+.gal-card-cap {
+  position: absolute; inset: auto 0 0 0;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, transparent, rgba(5, 11, 28, 0.92) 55%);
+}
+.gal-card-tag {
+  display: block; font-family: var(--font-mono); font-size: 0.68rem; color: #8AC2FF;
+}
+.gal-card-cap strong { display: block; font-size: 0.96rem; margin-top: 2px; }
+
+.gal-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+
+/* 05. Hardware-Inspired Audio Deck */
+.deck-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #0A132B;
+  color: #F5EFE4;
+  border: 1.5px solid var(--line);
+  margin-bottom: 20px;
+}
+.deck-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.deck-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 0.76rem; color: #9BBBF0;
+}
+.deck-wave-wrap {
+  position: relative; height: 124px; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(164, 198, 255, 0.22); cursor: ew-resize;
+}
+.deck-wave-wrap canvas { display: block; width: 100%; height: 100%; }
+
+.deck-knobs {
+  display: flex; align-items: center; gap: 18px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(164, 198, 255, 0.18);
+}
+.knob-unit {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.72rem; color: #A8C4F5;
+}
+.rotary-knob {
+  --knob-deg: 0deg;
+  position: relative;
+  width: 66px; height: 66px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #283A6B, #0D1631 74%);
+  border: 2px solid rgba(176, 206, 255, 0.34);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.18), 0 8px 18px rgba(2, 6, 18, 0.55);
+  cursor: ns-resize;
+  touch-action: none;
+  outline-offset: 4px;
+}
+.rotary-knob.is-active { border-color: #70B5FF; }
+.rotary-knob::after {
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  width: 4px; height: 22px; border-radius: 99px;
+  background: #F5EFE4;
+  transform-origin: 50% 24px;
+  transform: translate(-50%, -24px) rotate(var(--knob-deg));
+}
+
+/* 06. Holographic 3D Specular Foil Cards */
+.holo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  perspective: 1100px;
+  margin-bottom: 20px;
+}
+.holo-card {
+  --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; --holo-pos: 50%; --holo-op: 0.28;
+  position: relative;
+  min-height: 252px;
+  padding: 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #071333 0%, #0D2564 55%, #071026 100%);
+  color: #F5EFE4;
+  border: 1px solid rgba(190, 214, 255, 0.28);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 22px 44px -18px rgba(5, 14, 42, 0.52);
+}
+.holo-card--squad {
+  background: linear-gradient(135deg, #101A34 0%, #193884 52%, #0B132B 100%);
+}
+.holo-card::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(72, 165, 255, 0.34) 0%,
+    rgba(190, 232, 255, 0.45) 14%,
+    rgba(255, 224, 168, 0.36) 28%,
+    rgba(126, 232, 214, 0.36) 42%,
+    rgba(72, 165, 255, 0.34) 56%
+  );
+  background-size: 240% 240%;
+  background-position: var(--holo-pos) 50%;
+  mix-blend-mode: color-dodge;
+  opacity: var(--holo-op);
+  transition: opacity 0.25s ease;
+}
+.holo-card::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 255, 255, 0.38), transparent 72%);
+  mix-blend-mode: overlay;
+}
+.holo-top, .holo-bottom {
+  position: relative; z-index: 2;
+  transform: translateZ(24px);
+}
+.holo-kicker {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+  color: #9AC6FF; text-transform: uppercase;
+}
+.holo-title {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 800; margin-top: 6px;
+}
+.holo-meta {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+  font-family: var(--font-mono); font-size: 0.75rem; color: rgba(245, 239, 228, 0.8);
+}
+
+/* 07. Live Kinetic ASCII Stage */
+.ascii-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(190, 214, 255, 0.2);
+  background: #070D1F;
+  cursor: crosshair;
+  margin-bottom: 18px;
+}
+.ascii-stage canvas { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 820px) {
+  .deck-shell { grid-template-columns: 1fr; }
+  .deck-knobs {
+    border-left: none; padding-left: 0;
+    border-top: 1px solid rgba(164, 198, 255, 0.18);
+    padding-top: 14px; justify-content: center;
+  }
+  .holo-grid { grid-template-columns: 1fr; }
+  .scrub-track { height: 155vh; }
+}

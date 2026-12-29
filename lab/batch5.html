@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmEF · Creative Engineering Lab Batch 5</title>
+  <meta name="description" content="Batch 5 eksperimen web engineering: 3D Liquid Glass Image (Radius & Cursor Command), Scroll-Scrubbed Timeline, Dynamic Island Gooey SVG, Momentum 3D Curved Gallery, Hardware Audio Deck, Holographic Foil Card, dan Live Kinetic ASCII.">
+  <meta name="theme-color" content="#ECE4D5">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="batch5.css">
+  <script>(function(){var d=document.documentElement;var t=null,m=null;try{t=localStorage.getItem('emef-lab-theme');m=localStorage.getItem('emef-lab-motion');}catch(e){}if(t==='dark'){d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.dataset.motion='off';}})();</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Hidden Native SVG Filter Definitions for Exp 03 -->
+  <svg class="svg-defs-hidden" aria-hidden="true">
+    <defs>
+      <filter id="emef-gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+      <filter id="emef-optical">
+        <feTurbulence id="fe-opt-turb" type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap id="fe-opt-disp" in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="lab-header">
+    <div class="lab-nav">
+      <a class="lab-brand" href="#top">
+        <span class="lab-brand-name">EmEF</span>
+        <span class="lab-brand-tag">Lab Batch 5</span>
+      </a>
+
+      <nav class="lab-links" aria-label="Daftar eksperimen Batch 5">
+        <a href="batch4.html">← Batch 4</a>
+        <a href="#exp-liquid">01 Liquid Glass</a>
+        <a href="#exp-scrub">02 Scrub</a>
+        <a href="#exp-gooey">03 Island</a>
+        <a href="#exp-gallery">04 Gallery</a>
+        <a href="#exp-deck">05 Audio</a>
+        <a href="#exp-holo">06 Holo</a>
+        <a href="#exp-ascii">07 ASCII</a>
+      </nav>
+
+      <div class="lab-controls">
+        <span class="fps-pill" id="fps-readout" aria-live="off">FPS: --</span>
+
+        <button type="button" class="ctrl-btn" id="motion-toggle" aria-pressed="false" title="Matikan semua animasi dan WebGL">
+          <span id="motion-text">Motion: On</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Ganti tema terang/gelap">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO + EXP 01 (USER CUSTOM REQUEST): 3D LIQUID GLASS IMAGE -->
+    <section class="lab-hero" id="exp-liquid" aria-labelledby="b5-h1">
+      <div class="wrap">
+        <div class="hero-top">
+          <p class="kicker">Batch 5 · Custom 3D Liquid Glass + Scroll Timeline + Dynamic Island + Hardware Audio</p>
+          <h1 id="b5-h1" class="hero-title">Liquid Tactile Lab.</h1>
+          <p class="hero-lead">
+            Dibuka langsung dengan ide pilihanmu sendiri: <strong>Gambar 3D Liquid Glass dengan radius yang bisa diatur &amp; respons gerak mengikuti kursor saat digeser atau klik-tahan</strong>, disusul 6 teknik interaktif baru yang dirancang untuk etalase editan, pemutar musik, dan kartu komunitas.
+          </p>
+        </div>
+
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">01 / Request Khususmu · WebGL2 Rounded-SDF Liquid Glass + Spring 3D Command</p>
+              <h2>3D Liquid Glass Image · Adjustable Radius &amp; Cursor Follow</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="lg-reset-btn">Reset Posisi</button>
+              <button type="button" class="fav-btn" data-fav="B5-01. 3D Liquid Glass Image" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Atur <strong>Radius sudut</strong> dan kekuatan <strong>Liquid Glass</strong> lewat slider di bawah. Saat kursor <strong>digeser</strong>, lempeng kaca 3D memiringkan perspektif, menggeser paralaks gambar di dalamnya, dan membiaskan cahaya di pinggir kaca. Saat <strong>klik tahan lalu geser</strong>, gambar mengangkat maju dan ikut bergerak patuh mengikuti perintah kursor dengan gelombang refraksi kaca cair!
+          </p>
+
+          <div class="lg-controls-grid">
+            <label class="lg-slider-pill">
+              <span>Radius</span>
+              <input type="range" id="lg-radius" min="0" max="68" step="1" value="34">
+              <output id="lg-radius-val">34px</output>
+            </label>
+
+            <label class="lg-slider-pill">
+              <span>Liquid Glass</span>
+              <input type="range" id="lg-strength" min="0" max="100" step="2" value="84">
+              <output id="lg-strength-val">84%</output>
+            </label>
+
+            <div class="mode-switch" role="group" aria-label="Pilih mode gerak klik tahan">
+              <button type="button" class="seg-btn is-active" data-lg-mode="elastic" aria-pressed="true">Elastis (Tarik &amp; Pantul)</button>
+              <button type="button" class="seg-btn" data-lg-mode="free" aria-pressed="false">Bebas (Tetap di Posisi)</button>
+            </div>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Pilih gambar tools EmEF">
+            <button type="button" class="seg-btn is-active" data-lg-img="img/motiq-detect-frame.webp" aria-pressed="true">Motiq</button>
+            <button type="button" class="seg-btn" data-lg-img="img/schwi-v2-tools.webp" aria-pressed="false">Schwi v2</button>
+            <button type="button" class="seg-btn" data-lg-img="img/kurv-parametric-curves.webp" aria-pressed="false">Kurv</button>
+            <button type="button" class="seg-btn" data-lg-img="img/studio-download-analyzer.webp" aria-pressed="false">Studio Download</button>
+          </div>
+
+          <div class="lg-stage" id="lg-stage">
+            <div class="lg-shadow" id="lg-shadow" aria-hidden="true"></div>
+            <div class="lg-card" id="lg-card">
+              <canvas id="lg-canvas" aria-label="Kanvas WebGL2 Gambar 3D Liquid Glass yang mengikuti kursor"></canvas>
+            </div>
+            <div class="lg-stage-hud">
+              <span class="stage-badge" id="lg-status">Radius &amp; Liquid Glass siap · Hover atau klik tahan + geser gambar</span>
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Shader Kaca Cair</dt><dd><code>sdRoundedBox()</code> SDF bevel normal + pembiasan pinggir kaca + dispersi RGB tipis + Fresnel rim highlight</dd></div>
+            <div><dt>Kontrol Kursor</dt><dd>Spring-damper physics untuk tilt 3D, parallax isi gambar, dan drag mengikuti arah seret kursor</dd></div>
+            <div><dt>Performa</dt><dd>Otomatis berhenti (0% GPU) saat diam dan di luar viewport</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 02: APPLE-STYLE SCROLL-SCRUBBED TIMELINE -->
+    <section class="section" id="exp-scrub" aria-labelledby="scrub-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">02 / Apple Product Page Technique · Scroll = Playhead Timeline</p>
+              <h2 id="scrub-h2">Scroll-Scrubbed Timeline Showcase (0 WebGL)</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B5-02. Scroll-Scrubbed Timeline" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Scroll pelan-pelan ke bawah melewati blok ini (atau geser slider timeline di bawahnya): posisi scroll halaman langsung bertindak sebagai <strong>playhead After Effects</strong> yang menjalankan breakdown 4 tahap kerja <strong>Motiq</strong> dari source mentah, deteksi kotak ROI, vektor Optical Flow, sampai render akhir.
+          </p>
+
+          <div class="scrub-track" id="scrub-track">
+            <div class="scrub-sticky">
+              <div class="scrub-frame-box">
+                <canvas id="scrub-canvas" aria-label="Pratinjau timeline yang disinkronkan dengan scroll"></canvas>
+                <div class="scrub-top-hud">
+                  <span class="scrub-pill" id="scrub-stage-label">02 · DETECT FRAME &amp; ROI</span>
+                  <span class="scrub-pill" id="scrub-tc">00:00:01:22 · SCAN</span>
+                </div>
+              </div>
+
+              <div class="scrub-controls">
+                <div class="mode-switch" role="group" aria-label="Lompat tahap timeline">
+                  <button type="button" class="seg-btn" data-scrub-step="0">01 Raw Clip</button>
+                  <button type="button" class="seg-btn is-active" data-scrub-step="1">02 ROI Scan</button>
+                  <button type="button" class="seg-btn" data-scrub-step="2">03 Optical Flow</button>
+                  <button type="button" class="seg-btn" data-scrub-step="3">04 Master Export</button>
+                </div>
+                <div class="scrub-bar-row">
+                  <input type="range" id="scrub-slider" min="0" max="100" step="1" value="34" aria-label="Geser playhead manual">
+                  <span class="scrub-note" id="scrub-note">Kotak fokus ROI mengunci karakter &amp; menandai frame mati</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 03: DYNAMIC ISLAND GOOEY MORPHING + SVG OPTICAL FILTER -->
+    <section class="section" id="exp-gooey" aria-labelledby="gooey-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">03 / Native Browser SVG Filter Pipeline (feColorMatrix + feDisplacementMap)</p>
+              <h2 id="gooey-h2">Dynamic Island Gooey Morph &amp; SVG Optical Filter</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B5-03. Dynamic Island Gooey SVG" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Murni memakai <strong>SVG Filter Graph</strong> pada elemen HTML asli (0 WebGL): klik status di bawah atau <strong>tarik bulatan biru</strong> keluar dari kapsul gelap untuk melihat jembatan cair ala <em>Apple Dynamic Island</em>! Di bawahnya, geser slider lensa optik untuk melihat teks HTML asli terbiaskan langsung oleh <code>feDisplacementMap</code>.
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="Pilih status Dynamic Island">
+            <button type="button" class="seg-btn" data-island-mode="idle" aria-pressed="false">Idle (Menyatu)</button>
+            <button type="button" class="seg-btn is-active" data-island-mode="music" aria-pressed="true">Now Playing (Musik)</button>
+            <button type="button" class="seg-btn" data-island-mode="export" aria-pressed="false">Motiq Render 84%</button>
+            <button type="button" class="seg-btn" data-island-mode="copied" aria-pressed="false">Email Tersalin ✓</button>
+          </div>
+
+          <div class="gooey-stage" id="gooey-stage" data-mode="music">
+            <div class="gooey-layer">
+              <div class="gooey-island" id="gooey-island" aria-hidden="true"></div>
+              <button type="button" class="gooey-orb" id="gooey-orb" aria-label="Tarik bulatan cair keluar atau masuk ke Dynamic Island">♫</button>
+            </div>
+            <div class="gooey-overlay-text" aria-live="polite">
+              <span id="gooey-label">Now Playing · Lo-Fi 116 BPM</span>
+              <span class="gooey-sub" id="gooey-sub">Playing</span>
+            </div>
+          </div>
+          <p class="scrub-note" id="gooey-note">Kapsul melebar &amp; melepas gelembung musik lewat jembatan cair SVG feColorMatrix.</p>
+
+          <div class="svg-opt-box" id="svg-opt-box">
+            <div class="lg-controls-grid" style="justify-content:center; margin-bottom:10px;">
+              <label class="lg-slider-pill">
+                <span>Kekuatan Lensa Optik SVG</span>
+                <input type="range" id="svg-disp-scale" min="0" max="34" step="1" value="12">
+                <output id="svg-disp-val">12</output>
+              </label>
+            </div>
+            <p class="svg-opt-display">MOTIQ · SCHWI · KURV</p>
+            <p class="scrub-note">Teks HTML di atas tetap bisa diblok/salin, tapi dibiaskan langsung oleh filter SVG saat mouse digerakkan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 04: MOMENTUM 3D CURVED GALLERY & VELOCITY SKEW -->
+    <section class="section section--dark-band" id="exp-gallery" aria-labelledby="gal-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">04 / Awwwards Showcase Pattern · Inertia Drag + Velocity Skew (0 WebGL)</p>
+            <h2 id="gal-h2" class="inv-heading">Momentum 3D Curved Gallery (Untuk Etalase Video Editan)</h2>
+          </div>
+          <div class="head-right">
+            <span class="hud-chip hud-chip--inv" id="gal-counter">02 / 05</span>
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="B5-04. Momentum 3D Curved Gallery" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Seret galeri ke kiri/kanan dengan cepat (atau klik kartu samping / tombol panah): kartu melengkung dalam ruang 3D, miring mengikuti kecepatan seretan (<em>velocity skew</em>), lalu melambat alami dengan fisika gesekan dan mengunci ke kartu tengah. Siap diisi 2 sampai 3 potongan editan TikTok pilihanmu!
+        </p>
+
+        <div class="gal-stage" id="gal-stage" tabindex="0" aria-label="Galeri 3D interaktif, seret atau tekan panah kiri kanan">
+          <article class="gal-card">
+            <img src="img/motiq-detect-frame.webp" alt="Edit Reel 01 · Anime 3D 1000 FPS" width="1600" height="1029">
+            <div class="gal-card-cap">
+              <span class="gal-card-tag">EDIT REEL 01 · @em.n.ef</span>
+              <strong>Anime &amp; 3D Flow Showcase</strong>
+            </div>
+          </article>
+          <article class="gal-card">
+            <img src="img/schwi-v2-tools.webp" alt="Schwi v2 Beat Sync" width="1200" height="750">
+            <div class="gal-card-cap">
+              <span class="gal-card-tag">EDIT REEL 02 · BEAT SYNC</span>
+              <strong>After Effects Motion Sync</strong>
+            </div>
+          </article>
+          <article class="gal-card">
+            <img src="img/kurv-parametric-curves.webp" alt="Kurv Parametric Speed Graph" width="1200" height="750">
+            <div class="gal-card-cap">
+              <span class="gal-card-tag">EDIT REEL 03 · SPEED GRAPH</span>
+              <strong>Typography &amp; Curve Whip</strong>
+            </div>
+          </article>
+          <article class="gal-card">
+            <img src="img/studio-download-analyzer.webp" alt="Studio Download Media Analyzer" width="1200" height="750">
+            <div class="gal-card-cap">
+              <span class="gal-card-tag">TOOL DEMO · STUDIO DL</span>
+              <strong>ProRes &amp; Direct Trimmer</strong>
+            </div>
+          </article>
+          <article class="gal-card">
+            <img src="img/motiq-detect-frame.webp" alt="Motiq Detect Frame ROI" width="1600" height="1029">
+            <div class="gal-card-cap">
+              <span class="gal-card-tag">TOOL DEMO · MOTIQ v1.3.3</span>
+              <strong>Local GPU AI Upscale</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="gal-controls">
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-sm btn-inv" id="gal-prev">← Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-inv" id="gal-next">Berikutnya →</button>
+          </div>
+          <span class="hud-chip hud-chip--inv">0 WebGL · Pure GPU CSS 3D Transform</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 05: HARDWARE-INSPIRED AUDIO DECK -->
+    <section class="section" id="exp-deck" aria-labelledby="deck-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">05 / Teenage Engineering Hardware UI + Schwi Beat Sync Aesthetic</p>
+              <h2 id="deck-h2">Tactile Waveform Scrubber &amp; Rotary Knob Audio Deck</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-primary" id="deck-play" aria-pressed="false">▶ Play Lo-Fi Loop</button>
+              <button type="button" class="fav-btn" data-fav="B5-05. Hardware Audio Deck" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Konsep pemutar musik latar untuk rencanamu nanti: klik <strong>Play Lo-Fi Loop</strong> (musik akor sintetis 116 BPM langsung dari Web Audio API, 0 file MP3), lalu <strong>klik/seret langsung di atas gelombang suara</strong> untuk melompat ke ketukan mana saja, dan <strong>tarik naik-turun pada kedua kenop putar</strong> (Volume &amp; Tone Filter)!
+          </p>
+
+          <div class="deck-shell">
+            <div class="deck-main">
+              <div class="deck-top">
+                <span id="deck-beat">BEAT 03 / 16 · 116 BPM</span>
+                <span id="deck-time">00:01.5 / 00:08.3</span>
+              </div>
+              <div class="deck-wave-wrap">
+                <canvas id="deck-wave" aria-label="Waveform audio interaktif dengan marker beat"></canvas>
+              </div>
+            </div>
+
+            <div class="deck-knobs">
+              <div class="knob-unit">
+                <span>VOLUME</span>
+                <div class="rotary-knob" id="knob-vol" role="slider" tabindex="0" aria-label="Kenop Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"></div>
+                <output id="knob-vol-val">72%</output>
+              </div>
+              <div class="knob-unit">
+                <span>TONE LP</span>
+                <div class="rotary-knob" id="knob-tone" role="slider" tabindex="0" aria-label="Kenop Filter Tone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"></div>
+                <output id="knob-tone-val">3084 Hz</output>
+              </div>
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Penerapan Nyata</dt><dd>Nanti tinggal ganti generator loop ini dengan file musik pilihanmu (MP3/OGG) dan marker beat tetap menyala sinkron</dd></div>
+            <div><dt>Aksesibilitas</dt><dd>Suara selalu diam sampai pengunjung klik Play; kenop mendukung drag mouse, sentuh, dan tombol panah</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 06: HOLOGRAPHIC 3D SPECULAR FOIL CARDS -->
+    <section class="section" id="exp-holo" aria-labelledby="holo-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">06 / Stripe Press &amp; Vercel Ship Pass · Pure CSS 3D Color-Dodge Foil</p>
+              <h2 id="holo-h2">Holographic 3D Specular Foil Cards (0 WebGL)</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B5-06. Holographic 3D Foil Card" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Arahkan kursor perlahan di atas kedua kartu di bawah: kilau foil pelangi tipis (<code>mix-blend-mode: color-dodge</code>), sorot cahaya specular, dan teks 3D melayang (<code>translateZ</code>) merespons sudut kursor tanpa 1 baris pun WebGL. Pas untuk kartu profil <strong>EmEF</strong> atau kartu undangan <strong>Haru Squad</strong>!
+          </p>
+
+          <div class="holo-grid">
+            <article class="holo-card" aria-label="Kartu Holografik EmEF Creator Pass">
+              <div class="holo-top">
+                <span class="holo-kicker">CREATOR PASS · TIKTOK &amp; TOOLS</span>
+                <h3 class="holo-title">EmEF · @em.n.ef</h3>
+              </div>
+              <div class="holo-meta">
+                <span>MOTIQ · SCHWI v2 · KURV · STUDIO DL</span>
+                <span>ID #001</span>
+              </div>
+            </article>
+
+            <article class="holo-card holo-card--squad" aria-label="Kartu Holografik Haru Squad">
+              <div class="holo-top">
+                <span class="holo-kicker">EDITING COMMUNITY · DISCORD</span>
+                <h3 class="holo-title">Haru Squad</h3>
+              </div>
+              <div class="holo-meta">
+                <span>PRESET · DISKUSI · DUKUNGAN TOOLS</span>
+                <span>OPEN PASS</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 07: LIVE KINETIC ASCII / TYPOGRAPHIC FIELD -->
+    <section class="section section--dark-band" id="exp-ascii" aria-labelledby="ascii-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">07 / Creative Coding Typography · Canvas 2D Monospace Wave Field</p>
+            <h2 id="ascii-h2" class="inv-heading">Live Kinetic ASCII / Typographic Field</h2>
+          </div>
+          <div class="head-right">
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="B5-07. Kinetic ASCII Field" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Gelombang 3D, kontur monogram <strong>EmEF</strong>, dan riak klik dirender murni menggunakan deretan karakter monospaced (<code>· : - = + * # @</code>) di Canvas 2D. Gerakkan mouse untuk menyorot kepadatan karakter, dan <strong>klik di dalam kanvas</strong> untuk mengirim gelombang kejut tipografi!
+        </p>
+
+        <div class="mode-switch mode-switch--inv" role="group" aria-label="Pilih mode ASCII">
+          <button type="button" class="seg-btn seg-btn--inv is-active" data-ascii-mode="wave" aria-pressed="true">Wave Field</button>
+          <button type="button" class="seg-btn seg-btn--inv" data-ascii-mode="emef" aria-pressed="false">EmEF Contour</button>
+          <button type="button" class="seg-btn seg-btn--inv" data-ascii-mode="matrix" aria-pressed="false">Ripple Matrix</button>
+        </div>
+
+        <div class="ascii-stage" id="ascii-stage">
+          <canvas id="ascii-canvas" aria-label="Kanvas tipografi ASCII kinetik interaktif"></canvas>
+          <span class="stage-badge" id="ascii-badge">Canvas 2D · Klik untuk gelombang kejut · Mode: Wave Field</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORTLIST SUMMARY -->
+    <section class="section" id="shortlist" aria-labelledby="shortlist-h2">
+      <div class="wrap">
+        <div class="exp-panel shortlist-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">Ringkasan Pilihanmu (Gabungan Batch 2, 3, 4 &amp; 5)</p>
+              <h2 id="shortlist-h2">Daftar Efek Favorit untuk Website EmEF</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="copy-shortlist-btn">Salin Daftar Favorit</button>
+          </div>
+          <div class="shortlist-chips" id="shortlist-chips"></div>
+          <p class="shortlist-hint" id="shortlist-hint">Klik tombol "☆ Simpan" di eksperimen mana saja untuk mencatatnya di sini.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="wrap lab-footer-inner">
+      <p><strong>EmEF Creative Lab · Batch 5</strong> · <a class="inline-link" href="index.html">Batch 2</a> · <a class="inline-link" href="batch3.html">Batch 3</a> · <a class="inline-link" href="batch4.html">Batch 4</a></p>
+      <a class="inline-link" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="batch5.js"></script>
+</body>
+</html>

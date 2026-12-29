@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmEF · Creative Engineering Lab v2</title>
+  <meta name="description" content="Laboratorium eksperimen interaktif terpisah: 3D Companion, Magnetic & Split-Text Roll, Variable Font Lens, Scroll Word Reveal, RGB Wipe, GPU Particle Morphing, Bezier Trail, Liquid Metaballs SDF, dan Audio-Reactive Visualizer.">
+  <meta name="theme-color" content="#ECE4D5">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab.css">
+  <script>(function(){var d=document.documentElement;var t=null,m=null;try{t=localStorage.getItem('emef-lab-theme');m=localStorage.getItem('emef-lab-motion');}catch(e){}if(t==='dark'){d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.dataset.motion='off';}})();</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="lab-header">
+    <div class="lab-nav">
+      <a class="lab-brand" href="#top">
+        <span class="lab-brand-name">EmEF</span>
+        <span class="lab-brand-tag">Creative Lab v2</span>
+      </a>
+
+      <nav class="lab-links" aria-label="Daftar eksperimen">
+        <a href="#exp-companion">01 3D</a>
+        <a href="#exp-micro">02 Micro</a>
+        <a href="#exp-lens">03 Lens</a>
+        <a href="#exp-scroll">04 Scroll</a>
+        <a href="#exp-particles">05 Particles</a>
+        <a href="#exp-ribbon">06 Kurv</a>
+        <a href="#exp-metaballs">07 Liquid</a>
+        <a href="#exp-audio">08 Audio</a>
+        <a class="lab-pill-link" href="batch3.html">Batch 3 →</a>
+      </nav>
+
+      <div class="lab-controls">
+        <span class="fps-pill" id="fps-readout" aria-live="off">FPS: --</span>
+
+        <button type="button" class="ctrl-btn is-active" id="companion-toggle" aria-pressed="true" title="Tampilkan atau sembunyikan 3D Companion">
+          <span class="ctrl-dot" aria-hidden="true"></span>
+          <span>3D Pet</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="motion-toggle" aria-pressed="false" title="Matikan semua animasi dan WebGL">
+          <span id="motion-text">Motion: On</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Ganti tema terang/gelap">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO + EXP 01: MORPHABLE 3D COMPANION -->
+    <section class="lab-hero" id="exp-companion" aria-labelledby="hero-h1">
+      <div class="wrap">
+        <div class="hero-top">
+          <p class="kicker">Batch 2 · 8 Teknik Creative Engineering · Raw WebGL2 + Canvas 2D + Web Audio · 0 Three.js</p>
+          <h1 id="hero-h1" class="hero-title" data-lens>EmEF Motion Lab.</h1>
+          <p class="hero-lead">
+            Ruang eksperimen terpisah (tidak mengubah <code>emnef-id.web.app</code>). Semua teknik di bawah dirancang khusus untuk karakter kreator video &amp; pembuat tools. Klik <strong>Simpan Favorit</strong> di eksperimen yang paling kamu suka untuk dicatat di daftar pilihanmu di bawah.
+          </p>
+        </div>
+
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">01 / UI-Aware 3D WebGL2 Companion (3 Wujud Langsung Ganti)</p>
+              <h2>3D Keyframe Diamond · Origami Bird · Cinema Prism</h2>
+            </div>
+            <div class="head-right">
+              <div class="bird-hud" aria-live="polite">
+                <span class="hud-chip" id="bird-state">Status: Menginisialisasi...</span>
+                <span class="hud-chip hud-chip--muted" id="bird-target">Target: -</span>
+              </div>
+              <button type="button" class="fav-btn" data-fav="01. 3D Companion" aria-pressed="true">★ Favorit</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Mesin 3D WebGL2 yang sama, sekarang bisa kamu ganti wujudnya secara langsung! Pilih <strong>AE Keyframe</strong> (belah ketupat <em>Easy Ease</em> khas After Effects dengan cincin orbit), <strong>Origami Bird</strong> (kepakan sayap GPU Vertex Shader), atau <strong>Cinema Prism</strong> (kristal prisma berputar). Arahkan mouse ke tombol untuk memanggilnya hinggap dan mengetuk tombol.
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="Pilih bentuk 3D Companion">
+            <button type="button" class="seg-btn is-active" data-shape="keyframe" aria-pressed="true">◆ AE Keyframe 3D</button>
+            <button type="button" class="seg-btn" data-shape="bird" aria-pressed="false">✦ Origami Bird 3D</button>
+            <button type="button" class="seg-btn" data-shape="prism" aria-pressed="false">◈ Cinema Prism 3D</button>
+          </div>
+
+          <div class="perch-arena">
+            <button type="button" class="btn btn-primary" data-perch="Tombol Aksi Utama" data-magnetic data-roll>
+              <span class="btn-inner">Panggil ke Sini</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-perch="Tombol Hinge 02" data-magnetic data-roll>
+              <span class="btn-inner">Hinggap di Tombol 2</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-perch="Tombol Uji Ketuk" data-magnetic>
+              <span class="btn-inner">Uji Ketuk 3x</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="bird-scatter-btn">
+              <span class="btn-inner">Terbangkan Acak</span>
+            </button>
+          </div>
+
+          <div class="focus-test-box">
+            <label for="typing-test">Uji Escort Mode: klik dan ketik di sini, objek 3D otomatis menyingkir ke tepi layar</label>
+            <input id="typing-test" type="text" placeholder="Ketik sesuatu di sini lalu klik di luar kotak..." autocomplete="off">
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Raw WebGL2 + 3 Procedural 3D Meshes + GLSL Vertex Deformation + Spring Physics</dd></div>
+            <div><dt>Kelebihan untuk EmEF</dt><dd>Wujud <strong>AE Keyframe</strong> langsung terhubung kuat dengan identitas editor video &amp; Kurv/Schwi v2</dd></div>
+            <div><dt>Bobot</dt><dd>~12 KB total (0 Three.js, 0 file eksternal)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 02: MAGNETIC BUTTONS + KINETIC SPLIT-TEXT ROLL + TIMECODE DECODE -->
+    <section class="section" id="exp-micro" aria-labelledby="micro-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">02 / Zero-WebGL Tactile Micro-Interactions (Pengganti Nebula CTA)</p>
+              <h2 id="micro-h2">Magnetic Pull · Split-Text Roll · Timecode Decode</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="replay-decode-btn">Putar Ulang Timecode</button>
+              <button type="button" class="fav-btn" data-fav="02. Magnetic & Split-Text" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Jauh lebih pas untuk website EmEF dibanding Nebula: <strong>0 WebGL</strong>, super enteng, tapi langsung terasa mahal saat disentuh. Hover tombol untuk merasakan <strong>tarikan magnet fisika pegas</strong> + teks yang <strong>bergulir per huruf (Split-Text Roll)</strong> ala After Effects, lalu hover label versi di bawah untuk melihat <strong>Timecode Decode</strong>.
+          </p>
+
+          <div class="micro-showcase">
+            <div class="micro-row">
+              <button type="button" class="btn btn-primary btn-lg" data-magnetic data-roll data-perch="Magnetic CTA Utama">
+                <span class="btn-inner">Unduh Motiq v1.3.3</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-magnetic data-roll>
+                <span class="btn-inner">Gabung Haru Squad</span>
+              </button>
+              <button type="button" class="btn btn-cobalt-dark btn-lg" data-magnetic data-roll>
+                <span class="btn-inner">Buka GitHub Releases</span>
+              </button>
+            </div>
+
+            <div class="decode-bar" aria-label="Demo Timecode Decode">
+              <button type="button" class="decode-chip" data-decode="MOTIQ · v1.3.3 · 1000+ FPS">MOTIQ · v1.3.3 · 1000+ FPS</button>
+              <button type="button" class="decode-chip" data-decode="SCHWI V2 · v3.2.1 · AE PANEL">SCHWI V2 · v3.2.1 · AE PANEL</button>
+              <button type="button" class="decode-chip" data-decode="KURV · v1.0.1 · 149+ PRESETS">KURV · v1.0.1 · 149+ PRESETS</button>
+              <button type="button" class="decode-chip" data-decode="STUDIO DL · v2.0 · PRORES 422">STUDIO DL · v2.0 · PRORES 422</button>
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Spring-Damper Magnetic Offset + Inner Text Parallax + CSS Mask Character Stagger + SMPTE Scramble</dd></div>
+            <div><dt>Beban GPU</dt><dd>Nyaris 0% (murni <code>transform</code> GPU, berhenti otomatis saat tidak di-hover)</dd></div>
+            <div><dt>Kesiapan Produksi</dt><dd>Sangat aman langsung dipasang ke semua tombol di <code>emnef-id.web.app</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 03: KINETIC VARIABLE FONT LENS (USER FAVORITE) -->
+    <section class="section" id="exp-lens" aria-labelledby="lens-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">03 / Favorit Tersimpan · Variable Font + Spring Physics</p>
+              <h2 id="lens-h2">Kinetic Variable Font Lens</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="lens-sweep-btn">Jalankan Wave Sweep</button>
+              <button type="button" class="fav-btn" data-fav="03. Variable Font Lens" aria-pressed="true">★ Favorit</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Efek favoritmu dari Batch 1: geser kursor di sepanjang baris teks di bawah. Lebar (<code>wdth</code>) dan ketebalan (<code>wght</code>) huruf melentur halus seperti lensa cembung tanpa menggeser panjang baris sama sekali.
+          </p>
+
+          <div class="lens-stage">
+            <p class="lens-line" data-lens>Motiq Video AI</p>
+            <p class="lens-line" data-lens>Schwi v2 Studio</p>
+            <p class="lens-line" data-lens>Kurv Motion Lab</p>
+            <p class="lens-line" data-lens>Studio Download</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 04: SCROLL-SCRUBBED WORD REVEAL + CLIP-PATH WIPE & RGB SPLIT -->
+    <section class="section" id="exp-scroll" aria-labelledby="scroll-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">04 / Editorial Motion + After Effects Style UI Transition</p>
+              <h2 id="scroll-h2">Scroll Word Reveal + Clip-Path Wipe &amp; RGB Split</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="rgb-hit-btn">Trigger RGB Impact</button>
+              <button type="button" class="fav-btn" data-fav="04. Scroll Reveal & RGB Wipe" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Pengganti <em>Cloth Wave</em> yang tetap menjaga screenshot software <strong>100% tajam dan presisi</strong>. Pertama, scroll naik-turun perlahan untuk melihat kalimat menyala kata demi kata mengikuti scroll. Kedua, klik ganti tangkapan layar di bawah untuk melihat transisi <strong>Clip-Path Diagonal Wipe + 180ms RGB Chromatic Split</strong> khas editan anime/3D!
+          </p>
+
+          <div class="scrub-box">
+            <p class="scrub-quote" id="scrub-quote" data-scrub-words>
+              Awalnya semua tools ini kubuat untuk kebutuhan ngedit sendiri. Setelah cukup nyaman dipakai harian, rasanya sayang kalau cuma kusimpan sendiri.
+            </p>
+            <span class="scrub-meter" id="scrub-meter">Scroll Progress: 0%</span>
+          </div>
+
+          <div class="wipe-stage">
+            <div class="wipe-toolbar">
+              <div class="mode-switch" role="group" aria-label="Pilih tangkapan layar">
+                <button type="button" class="seg-btn is-active" data-wipe-idx="0" aria-pressed="true">01 Motiq v1.3.3</button>
+                <button type="button" class="seg-btn" data-wipe-idx="1" aria-pressed="false">02 Studio Download v2.0</button>
+              </div>
+              <span class="hud-chip hud-chip--muted" id="wipe-status">Siap · 100% Sharp UI</span>
+            </div>
+
+            <div class="wipe-monitor" id="wipe-monitor">
+              <img class="wipe-layer wipe-base" id="wipe-base" src="img/motiq-detect-frame.webp" alt="Pratinjau Motiq v1.3.3" width="1600" height="1029">
+              <img class="wipe-layer wipe-top" id="wipe-top" src="img/studio-download-analyzer.webp" alt="" aria-hidden="true" width="1360" height="1011">
+              <img class="wipe-layer wipe-rgb wipe-rgb--r" id="wipe-rgb-r" src="img/motiq-detect-frame.webp" alt="" aria-hidden="true">
+              <img class="wipe-layer wipe-rgb wipe-rgb--b" id="wipe-rgb-b" src="img/motiq-detect-frame.webp" alt="" aria-hidden="true">
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Scroll-mapped opacity per word + CSS <code>clip-path: polygon()</code> diagonal wipe + additive RGB channel flash</dd></div>
+            <div><dt>Beda dari Cloth Wave</dt><dd>Screenshot aplikasi tidak pernah melengkung/penyok; efek hanya muncul 180ms saat transisi lalu tajam total</dd></div>
+            <div><dt>Beban GPU</dt><dd>0 WebGL context (100% CSS compositor + RAF ringan)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 05: INTERACTIVE GPU PARTICLE MORPHING (POINT CLOUD) -->
+    <section class="section section--dark-band" id="exp-particles" aria-labelledby="part-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">05 / Raw WebGL2 · 3,600 Interactive GPU Particles</p>
+            <h2 id="part-h2" class="inv-heading">Interactive Particle Morphing (EmEF Point Cloud)</h2>
+          </div>
+          <div class="head-right">
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="05. GPU Particle Morphing" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          3.600 partikel dirender di WebGL2 membentuk tulisan <strong>EmEF</strong>, <strong>MOTIQ</strong>, <strong>KURV</strong>, dan <strong>KEYFRAME</strong>. Klik tombol di bawah untuk melihat ribuan partikel berputar membentuk pola baru, dan <strong>geser atau klik kursor di dalam kotak</strong> untuk menyibak partikel dengan gaya tolak-menolak (<em>repulsion field</em>)!
+        </p>
+
+        <div class="particle-toolbar">
+          <div class="mode-switch mode-switch--inv" role="group" aria-label="Pilih bentuk partikel">
+            <button type="button" class="seg-btn seg-btn--inv is-active" data-morph="EmEF" aria-pressed="true">EmEF</button>
+            <button type="button" class="seg-btn seg-btn--inv" data-morph="MOTIQ" aria-pressed="false">MOTIQ</button>
+            <button type="button" class="seg-btn seg-btn--inv" data-morph="KURV" aria-pressed="false">KURV</button>
+            <button type="button" class="seg-btn seg-btn--inv" data-morph="KEYFRAME" aria-pressed="false">◆ KEYFRAME</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-inv" id="particle-burst-btn">Ledakkan Partikel</button>
+        </div>
+
+        <div class="canvas-stage canvas-stage--tall" id="particle-stage">
+          <canvas id="particle-canvas" aria-label="Kanvas interaktif 3600 partikel EmEF"></canvas>
+          <span class="stage-badge" id="particle-count">3,600 particles · WebGL2</span>
+        </div>
+
+        <dl class="tech-facts tech-facts--inv">
+          <div><dt>Teknik</dt><dd>Offscreen Typography Sampling -> WebGL2 <code>gl.POINTS</code> + Spring Morph + Cursor Repulsion Vortex</dd></div>
+          <div><dt>Cocok Untuk</dt><dd>Hero opening, penutup wordmark raksasa <code>EmEF</code> di footer, atau transisi interaktif</dd></div>
+          <div><dt>Pengaman</dt><dd>Otomatis tidur saat keluar layar (<code>IntersectionObserver</code>) dan mati di <code>Motion: Off</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXP 06: INTERACTIVE BEZIER / KURV RIBBON TRAIL -->
+    <section class="section" id="exp-ribbon" aria-labelledby="ribbon-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">06 / Canvas 2D Spring Chain + Catmull-Rom Speed Graph</p>
+              <h2 id="ribbon-h2">Interactive Kurv Bezier Ribbon Trail</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="ribbon-demo-btn">Gambar Kurva Otomatis</button>
+              <button type="button" class="fav-btn" data-fav="06. Kurv Bezier Ribbon" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Gerakkan kursor cepat atau pelan di area kanvas di bawah! Pita kurva <em>Speed Graph</em> mengikuti ujung mouse memakai rantai fisika pegas dan interpolasi <em>Catmull-Rom</em> lengkap dengan titik-titik keyframe belah ketupat yang ukurannya berubah mengikuti kecepatan gerak (cocok banget untuk tema ekstensi <strong>Kurv</strong>).
+          </p>
+
+          <div class="canvas-stage canvas-stage--light" id="ribbon-stage">
+            <canvas id="ribbon-canvas" aria-label="Kanvas jejak kurva Bezier interaktif"></canvas>
+            <span class="stage-badge stage-badge--light">Gerakkan kursor di sini · Kecepatan = ketebalan &amp; keyframe</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Canvas 2D Physics Chain + Smooth Quadratic/Catmull Spline + Velocity-Mapped Keyframe Diamonds</dd></div>
+            <div><dt>Beban GPU</dt><dd>Sangat ringan (Canvas 2D tanpa WebGL context), cocok jadi latar khusus section Kurv atau kursor opsional</dd></div>
+            <div><dt>Bobot</dt><dd>~4 KB JavaScript murni</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 07: LIQUID METABALLS SDF SHADER -->
+    <section class="section" id="exp-metaballs" aria-labelledby="meta-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">07 / Raw WebGL2 · Polynomial Smooth-Minimum SDF Shader</p>
+              <h2 id="meta-h2">Liquid Cobalt Metaballs (Gooey SDF)</h2>
+            </div>
+            <div class="head-right">
+              <label class="slider-wrap slider-wrap--inline">
+                <span>Kekentalan</span>
+                <input type="range" id="meta-blend" min="0.12" max="0.55" step="0.02" value="0.32">
+                <output id="meta-blend-val">0.32</output>
+              </label>
+              <button type="button" class="fav-btn" data-fav="07. Liquid Metaballs SDF" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Tarik dan gerakkan kursor di dalam kotak! Satu bola cairan mengikuti mouse-mu dan akan <strong>menyatu serta tertarik lengket seperti air raksa / kaca cair</strong> saat mendekati bola lain. Dihitung 100% secara matematis di GPU dengan fungsi <em>Smooth Minimum Signed Distance Field</em> (<code>smin</code>) + pantulan Fresnel.
+          </p>
+
+          <div class="canvas-stage canvas-stage--medium" id="meta-stage">
+            <canvas id="meta-canvas" aria-label="Kanvas interaktif Liquid Cobalt Metaballs SDF"></canvas>
+            <span class="stage-badge">Tarik kursor untuk menggabungkan &amp; memisahkan cairan</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>WebGL2 Fragment Shader + Polynomial <code>smin()</code> SDF + Pseudo-3D Dome Normal + Fresnel Specular</dd></div>
+            <div><dt>Tanpa Aset</dt><dd>0 gambar, 0 mesh 3D, murni 1 rumus jarak matematis per piksel</dd></div>
+            <div><dt>Bobot</dt><dd>~3.5 KB JavaScript + GLSL</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 08: AUDIO-REACTIVE TIMELINE VISUALIZER (WEB AUDIO API) -->
+    <section class="section section--dark-band" id="exp-audio" aria-labelledby="audio-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">08 / Web Audio API (AnalyserNode FFT) · Siap Untuk Fitur Musik</p>
+            <h2 id="audio-h2" class="inv-heading">Audio-Reactive Timeline &amp; Beat Visualizer</h2>
+          </div>
+          <div class="head-right">
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="08. Audio Beat Visualizer" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Khusus menyiapkan rencanamu memasang musik di website EmEF nanti! Klik <strong>Putar Synth Beat</strong> untuk menyalakan beat lo-fi/synth yang disintesis langsung oleh browser (tanpa file MP3) dan lihat 64 bar spektrum frekuensi + garis gelombang timeline berdenyut real-time mengikuti bass &amp; beat. Bisa juga dicoba tanpa suara lewat <strong>Mode Visual Saja</strong>.
+        </p>
+
+        <div class="audio-toolbar">
+          <button type="button" class="btn btn-inv" id="audio-play-btn" aria-pressed="false">
+            <span id="audio-play-label">▶ Putar Synth Beat (Suara)</span>
+          </button>
+          <button type="button" class="btn btn-inv-outline" id="audio-silent-btn" aria-pressed="false">
+            <span id="audio-silent-label">◉ Mode Visual Saja (Mute)</span>
+          </button>
+          <label class="slider-wrap">
+            <span>Volume</span>
+            <input type="range" id="audio-vol" min="0" max="1" step="0.05" value="0.35">
+            <output id="audio-vol-val">35%</output>
+          </label>
+          <span class="hud-chip hud-chip--inv" id="audio-status">Diam · Klik tombol untuk mulai</span>
+        </div>
+
+        <div class="canvas-stage canvas-stage--audio" id="audio-stage">
+          <canvas id="audio-canvas" aria-label="Visualizer spektrum audio dan beat real-time"></canvas>
+        </div>
+
+        <dl class="tech-facts tech-facts--inv">
+          <div><dt>Teknik</dt><dd>Web Audio API (<code>AudioContext</code> + <code>AnalyserNode</code> FFT 256-bin) + Canvas 2D Timeline Equalizer &amp; Waveform</dd></div>
+          <div><dt>Nanti di Website Utama</dt><dd>Tinggal ganti sumbernya ke file musik MP3/OGG pilihanmu lewat <code>createMediaElementSource()</code></dd></div>
+          <div><dt>Etika Browser</dt><dd>Zero autoplay (suara hanya aktif saat user menekan Play) dan berhenti total di <code>Motion: Off</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SHORTLIST SUMMARY -->
+    <section class="section" id="shortlist" aria-labelledby="shortlist-h2">
+      <div class="wrap">
+        <div class="exp-panel shortlist-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">Ringkasan Pilihanmu (Tersimpan di Browser)</p>
+              <h2 id="shortlist-h2">Daftar Efek Favorit untuk Website EmEF</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="copy-shortlist-btn">Salin Daftar Favorit</button>
+          </div>
+          <div class="shortlist-chips" id="shortlist-chips"></div>
+          <p class="shortlist-hint" id="shortlist-hint">Klik tombol "☆ Simpan" di tiap eksperimen di atas untuk menambahkan atau menghapus kandidat.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="wrap lab-footer-inner">
+      <p><strong>EmEF Creative Lab v2</strong> · Eksperimen lokal terpisah dari situs live <code>emnef-id.web.app</code>.</p>
+      <a class="inline-link" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating Morphable 3D Companion Canvas -->
+  <canvas class="bird-canvas" id="bird-canvas" aria-hidden="true"></canvas>
+
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

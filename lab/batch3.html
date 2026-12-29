@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmEF · Creative Engineering Lab Batch 3</title>
+  <meta name="description" content="Batch 3 eksperimen teknik web developer tingkat lanjut: S_DissolveLuma WebGL2, Mini-Kurv Live Bezier Editor, Navier-Stokes 2D Fluid, 2D Gravity DOM, Verlet Hanging Pass & Cables, View Transitions API, Spatial Canvas, dan CSS @property Houdini.">
+  <meta name="theme-color" content="#ECE4D5">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="batch3.css">
+  <script>(function(){var d=document.documentElement;var t=null,m=null;try{t=localStorage.getItem('emef-lab-theme');m=localStorage.getItem('emef-lab-motion');}catch(e){}if(t==='dark'){d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.dataset.motion='off';}})();</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="lab-header">
+    <div class="lab-nav">
+      <a class="lab-brand" href="#top">
+        <span class="lab-brand-name">EmEF</span>
+        <span class="lab-brand-tag">Lab Batch 3</span>
+      </a>
+
+      <nav class="lab-links" aria-label="Daftar eksperimen Batch 3">
+        <a href="index.html">← Batch 2</a>
+        <a href="#exp-luma">01 Luma</a>
+        <a href="#exp-kurv">02 Mini-Kurv</a>
+        <a href="#exp-fluid">03 Fluid</a>
+        <a href="#exp-gravity">04 Gravity</a>
+        <a href="#exp-rope">05 Verlet</a>
+        <a href="#exp-native">06 Native</a>
+        <a class="lab-pill-link" href="batch4.html">Batch 4 →</a>
+      </nav>
+
+      <div class="lab-controls">
+        <span class="fps-pill" id="fps-readout" aria-live="off">FPS: --</span>
+        <button type="button" class="ctrl-btn" id="motion-toggle" aria-pressed="false" title="Matikan semua animasi dan simulasi">
+          <span id="motion-text">Motion: On</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Ganti tema terang/gelap">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INTRO + EXP 01: S_DISSOLVELUMA WEBGL2 SHADER -->
+    <section class="lab-hero" id="exp-luma" aria-labelledby="b3-h1">
+      <div class="wrap">
+        <div class="hero-top">
+          <p class="kicker">Batch 3 · 6 Paradigma Web Engineering Berbeda Total · 0 Dependensi Eksternal</p>
+          <h1 id="b3-h1" class="hero-title">Next-Level Web Tech.</h1>
+          <p class="hero-lead">
+            Bukan sekadar ganti bentuk 3D atau variasi hover tombol. Di Batch 3 ini, setiap eksperimen memakai <strong>mesin dan API browser yang benar-benar berbeda</strong>: mulai dari shader VFX <code>S_DissolveLuma</code>, mini-editor <em>Kurv</em> yang bisa dicoba langsung, simulasi fluida <em>Navier-Stokes</em>, fisika gravitasi pada elemen HTML, tali <em>Verlet</em> yang bisa digunting, hingga <em>View Transitions API</em> &amp; kanvas tak terbatas ala Figma.
+          </p>
+        </div>
+
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">01 / VFX Luminance Compositing (WebGL2 Dual-Texture Shader)</p>
+              <h2>S_DissolveLuma Transition (Sapphire AE Style)</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-primary" id="luma-play-btn">▶ Jalankan Dissolve</button>
+              <button type="button" class="fav-btn" data-fav="B3-01. S_DissolveLuma Shader" aria-pressed="true">★ Favorit</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Dibuat khusus meniru cara kerja <strong>S_DissolveLuma</strong> di After Effects: shader WebGL2 membaca tingkat kecerahan (<em>Rec.709 luminance</em>) setiap piksel lalu melarutkan tangkapan layar <strong>Motiq v1.3.3</strong> ke <strong>Studio Download v2.0</strong> sepanjang kontur terang-gelap dengan pinggiran cahaya lembut. Saat diam (0% atau 100%), screenshot <strong>100% tajam tanpa distorsi</strong>. Coba geser slider <strong>Scrub</strong> manual atau klik <strong>Jalankan Dissolve</strong>!
+          </p>
+
+          <div class="luma-controls">
+            <label class="slider-wrap slider-wrap--inline">
+              <span>Scrub</span>
+              <input type="range" id="luma-progress" min="0" max="1" step="0.005" value="0">
+              <output id="luma-progress-val">0%</output>
+            </label>
+            <label class="slider-wrap slider-wrap--inline">
+              <span>Softness</span>
+              <input type="range" id="luma-soft" min="0.03" max="0.45" step="0.01" value="0.16">
+              <output id="luma-soft-val">0.16</output>
+            </label>
+            <label class="slider-wrap slider-wrap--inline">
+              <span>Luma Rim Glow</span>
+              <input type="range" id="luma-glow" min="0" max="1.6" step="0.05" value="0.85">
+              <output id="luma-glow-val">0.85</output>
+            </label>
+            <button type="button" class="seg-btn" id="luma-invert-btn" aria-pressed="false">Invert Luma (Gelap Dulu)</button>
+          </div>
+
+          <div class="luma-stage" id="luma-stage">
+            <canvas id="luma-canvas" aria-label="Pratinjau transisi S_DissolveLuma WebGL2"></canvas>
+            <span class="stage-badge" id="luma-badge">Motiq v1.3.3 · 100% Sharp</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Cara Kerja</dt><dd><code>luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722))</code> dicampur noise organik -> dibandingkan dengan threshold progress + feather</dd></div>
+            <div><dt>Cocok di EmEF</dt><dd>Sempurna untuk transisi Hero 4-Card Switcher (Motiq -> Schwi -> Kurv -> Studio DL) tanpa pernah membuat UI bengkok</dd></div>
+            <div><dt>Beban GPU</dt><dd>Hanya merender saat transisi (650ms) atau saat di-scrub, 0% beban GPU saat diam</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 02: INTERACTIVE MINI-KURV LIVE BEZIER SANDBOX -->
+    <section class="section" id="exp-kurv" aria-labelledby="kurv-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">02 / Product-Led Interactive Embedded Tool</p>
+              <h2 id="kurv-h2">Live Mini-Kurv · Interactive Cubic-Bezier Editor</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="kurv-replay-btn">↻ Putar Ulang Gerakan</button>
+              <button type="button" class="fav-btn" data-fav="B3-02. Live Mini-Kurv Editor" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Teknik showcase terbaik ala Figma &amp; Stripe: daripada cuma pamer screenshot, pengunjung bisa <strong>langsung mencoba versi mini Kurv di dalam browser</strong>! Tarik kedua titik pegangan biru (<strong>P1</strong> &amp; <strong>P2</strong>) termasuk keluar kotak atas/bawah untuk efek <em>Overshoot / Anticipation</em>, lalu lihat kotak animasi &amp; grafik kecepatan di sebelah kanan langsung bergerak sesuai kurva buatanmu.
+          </p>
+
+          <div class="kurv-presets" role="group" aria-label="Preset kurva Mini-Kurv">
+            <button type="button" class="seg-btn is-active" data-curve="0.22,1,0.36,1">Easy Ease Out</button>
+            <button type="button" class="seg-btn" data-curve="0.85,0,0.15,1">Heavy Whip</button>
+            <button type="button" class="seg-btn" data-curve="0.34,1.56,0.64,1">Overshoot Pop</button>
+            <button type="button" class="seg-btn" data-curve="0.68,-0.55,0.26,1.55">Elastic Anticipation</button>
+          </div>
+
+          <div class="kurv-lab-grid">
+            <div class="kurv-graph-wrap">
+              <canvas id="kurv-graph" aria-label="Grafik kurva Bezier yang bisa ditarik"></canvas>
+              <div class="kurv-readout">
+                <code id="kurv-css-out">cubic-bezier(0.22, 1.00, 0.36, 1.00)</code>
+                <button type="button" class="btn btn-sm btn-outline" id="kurv-copy-btn">Salin CSS</button>
+              </div>
+            </div>
+
+            <div class="kurv-preview-wrap">
+              <div class="kurv-stage-box">
+                <span class="kurv-track-line" aria-hidden="true"></span>
+                <div class="kurv-puck" id="kurv-puck" aria-hidden="true">◆</div>
+                <div class="kurv-ghost" id="kurv-ghost" aria-hidden="true"></div>
+              </div>
+              <div class="kurv-scale-box">
+                <div class="kurv-scale-card" id="kurv-scale-card">
+                  <span>Scale &amp; Rotation Live</span>
+                  <strong id="kurv-pct">0%</strong>
+                </div>
+              </div>
+              <div class="kurv-speed-wrap">
+                <span class="kurv-mini-label">Speed Graph (Derivatif Kecepatan Real-Time)</span>
+                <canvas id="kurv-speed-canvas" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Parametric Cubic-Bezier Newton-Raphson Solver + Interactive Pointer Drag + Live Velocity Derivative Graph</dd></div>
+            <div><dt>Nilai Produk</dt><dd>Pengunjung langsung merasakan fungsi ekstensi <strong>Kurv</strong> tanpa harus install dulu</dd></div>
+            <div><dt>Beban</dt><dd>0 WebGL, 100% Canvas 2D + CSS transform super ringan</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 03: NAVIER-STOKES 2D REAL-TIME FLUID SIMULATION -->
+    <section class="section section--dark-band" id="exp-fluid" aria-labelledby="fluid-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">03 / Real-Time Incompressible Fluid Physics (Navier-Stokes + WebGL2)</p>
+            <h2 id="fluid-h2" class="inv-heading">Navier-Stokes 2D Fluid Simulation</h2>
+          </div>
+          <div class="head-right">
+            <button type="button" class="btn btn-sm btn-inv" id="fluid-splat-btn">Suntik Pusaran</button>
+            <button type="button" class="btn btn-sm btn-inv-outline" id="fluid-clear-btn">Bersihkan</button>
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="B3-03. Navier-Stokes Fluid" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Bukan animasi gelombang sinus! Mesin ini memecahkan <strong>persamaan fluida Navier-Stokes</strong> secara real-time (adveksi kecepatan, <em>vorticity confinement</em>, dan proyeksi tekanan agar fluida tidak terkompresi <code>∇·u = 0</code>), lalu merendernya lewat WebGL2. <strong>Geser atau seret kursor cepat di dalam kanvas</strong> untuk menciptakan pusaran tinta Cobalt, Cyan, dan Warm Sand yang saling bertabrakan!
+        </p>
+
+        <div class="audio-toolbar">
+          <label class="slider-wrap">
+            <span>Pusaran (Vorticity)</span>
+            <input type="range" id="fluid-curl" min="0" max="40" step="2" value="18">
+            <output id="fluid-curl-val">18</output>
+          </label>
+          <label class="slider-wrap">
+            <span>Daya Pudar</span>
+            <input type="range" id="fluid-fade" min="0.96" max="0.996" step="0.002" value="0.986">
+            <output id="fluid-fade-val">0.986</output>
+          </label>
+        </div>
+
+        <div class="canvas-stage canvas-stage--tall" id="fluid-stage">
+          <canvas id="fluid-canvas" aria-label="Simulasi fluida 2D Navier-Stokes interaktif"></canvas>
+          <span class="stage-badge">Geser mouse / sentuh untuk mengaduk fluida Navier-Stokes</span>
+        </div>
+
+        <dl class="tech-facts tech-facts--inv">
+          <div><dt>Algoritma</dt><dd>Jos Stam Stable Fluids (Semi-Lagrangian Advection + Gauss-Seidel Pressure Projection + Vorticity Confinement)</dd></div>
+          <div><dt>Kompatibilitas</dt><dd>Berjalan 100% di semua GPU &amp; HP tanpa butuh ekstensi WebGL float texture khusus</dd></div>
+          <div><dt>Kegunaan</dt><dd>Background hero artistik, halaman 404 kreatif, atau respons visual interaktif</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXP 04: 2D RIGID-BODY GRAVITY DOM SANDBOX -->
+    <section class="section" id="exp-gravity" aria-labelledby="grav-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">04 / 2D Rigid-Body Impulse Physics on Real HTML Elements</p>
+              <h2 id="grav-h2">Interactive Gravity DOM Sandbox</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-outline" id="grav-zerog-btn" aria-pressed="false">Zero-G: Off</button>
+              <button type="button" class="btn btn-sm btn-outline" id="grav-toss-btn">Lempar Semua</button>
+              <button type="button" class="btn btn-sm btn-outline" id="grav-reset-btn">Reset</button>
+              <button type="button" class="fav-btn" data-fav="B3-04. Gravity DOM Sandbox" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Semua kapsul di dalam kotak ini adalah <strong>elemen HTML sungguhan</strong> (bukan gambar Canvas!), tapi digerakkan oleh mesin fisika gravitasi 2D dengan tumbukan elastis dan rotasi. <strong>Klik, tarik, dan lempar</strong> kapsul mana saja pakai mouse untuk menabrakkan ke kapsul lain, atau nyalakan <strong>Zero-G</strong> supaya semuanya melayang di ruang hampa!
+          </p>
+
+          <div class="gravity-arena" id="gravity-arena" aria-label="Arena fisika gravitasi elemen HTML">
+            <div class="phys-pill phys-pill--primary" data-body>Motiq v1.3.3</div>
+            <div class="phys-pill" data-body>Schwi v2</div>
+            <div class="phys-pill phys-pill--accent" data-body>Kurv v1.0.1</div>
+            <div class="phys-pill" data-body>Studio Download</div>
+            <div class="phys-pill phys-pill--primary" data-body>Rust Engine</div>
+            <div class="phys-pill" data-body>1000+ FPS AI</div>
+            <div class="phys-pill phys-pill--accent" data-body>Haru Squad</div>
+            <div class="phys-pill" data-body>After Effects</div>
+            <div class="phys-pill" data-body>@em.n.ef</div>
+            <div class="phys-pill phys-pill--primary" data-body>ProRes 422</div>
+            <div class="phys-pill" data-body>149+ Presets</div>
+            <div class="phys-pill phys-pill--accent" data-body>Offline Local</div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Custom 2D Rigid-Body Solver (AABB/Circle Impulse Collision + Angular Velocity + Pointer Throw Velocity)</dd></div>
+            <div><dt>Kenapa Unik?</dt><dd>Elemen tetap berupa HTML tajam dengan font asli yang responsif terhadap <code>translate3d + rotate</code></dd></div>
+            <div><dt>Cocok Untuk</dt><dd>Footer interaktif, halaman 404 yang bikin senyum, atau section <em>stack/skills</em></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 05: VERLET ROPE, HANGING STUDIO PASS & CUTTABLE CABLES -->
+    <section class="section" id="exp-rope" aria-labelledby="rope-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">05 / Verlet Integration · Distance Constraints · Interactive Cutting</p>
+              <h2 id="rope-h2">Interactive Hanging Lanyard &amp; Cuttable Studio Cables</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="seg-btn is-active" id="rope-grab-btn" aria-pressed="true">✋ Tarik / Ayun</button>
+              <button type="button" class="seg-btn" id="rope-cut-btn" aria-pressed="false">✂ Gunting Kabel</button>
+              <button type="button" class="btn btn-sm btn-outline" id="rope-reset-btn">Sambung Ulang</button>
+              <button type="button" class="fav-btn" data-fav="B3-05. Verlet Hanging Lanyard" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Kartu <strong>EmEF Creator Pass</strong> dan 3 kabel studio di bawah ini disimulasikan dengan algoritma <strong>Verlet Integration</strong> (tiap ruas tali punya massa, gravitasi, dan batasan jarak). Di mode <strong>Tarik / Ayun</strong>, tarik kartu ID atau senggol kabelnya untuk melihat ayunan bandul alami. Pindah ke mode <strong>Gunting Kabel</strong> lalu gesek melewati tali mana saja untuk <strong>memotongnya</strong> sampai jatuh!
+          </p>
+
+          <div class="canvas-stage canvas-stage--light canvas-stage--rope" id="rope-stage">
+            <canvas id="rope-canvas" aria-label="Simulasi tali Verlet dan kartu gantung EmEF"></canvas>
+            <span class="stage-badge stage-badge--light" id="rope-hint">Mode: Tarik kartu ID atau senggol kabel · Coba juga Mode Gunting!</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Verlet Position Integration + 10-Iteration Relaxation Constraints + Rigid Pass Badge Attachment + Line-Segment Cut Test</dd></div>
+            <div><dt>Cocok Untuk</dt><dd>Bagian <em>Tentang EmEF</em> (lanyard kreator 3D/2D menggantung yang bisa dimainkan pengunjung!)</dd></div>
+            <div><dt>Beban</dt><dd>Sangat ringan (Canvas 2D murni ~6 KB, 0 library)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 06: NATIVE VIEW TRANSITIONS API + INFINITE SPATIAL CANVAS + CSS @PROPERTY -->
+    <section class="section" id="exp-native" aria-labelledby="native-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">06 / Modern Native Browser APIs (Zero Animation Libraries)</p>
+              <h2 id="native-h2">View Transitions Morph · Infinite Spatial Canvas · CSS @property</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B3-06. Native Browser APIs" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Tiga kemampuan modern browser yang sering tidak disadari developer: (A) <strong>Native View Transitions API</strong> yang mem-<em>morph</em> kartu ke tampilan detail tanpa 1 baris JS animasi, (B) <strong>Infinite Spatial Workspace</strong> ala Figma/node editor yang bisa di-<em>pan</em> &amp; <em>zoom</em>, dan (C) <strong>CSS <code>@property</code> Houdini</strong> yang memutar sorot cahaya pinggir kartu murni lewat CSS!
+          </p>
+
+          <!-- 6A: Native View Transitions Morph -->
+          <div class="native-block">
+            <div class="native-subhead">
+              <h3>A. Native View Transitions API (<code>document.startViewTransition</code>)</h3>
+              <span class="hud-chip hud-chip--muted" id="vt-support">Mengecek dukungan browser...</span>
+            </div>
+            <div class="vt-workspace" id="vt-workspace">
+              <div class="vt-grid" id="vt-grid">
+                <button type="button" class="vt-card" data-vt-id="motiq" style="view-transition-name: card-motiq">
+                  <span class="vt-ver">v1.3.3</span>
+                  <strong>Motiq</strong>
+                  <span>Video AI 1000+ FPS &amp; Deadframe ROI</span>
+                </button>
+                <button type="button" class="vt-card" data-vt-id="schwi" style="view-transition-name: card-schwi">
+                  <span class="vt-ver">v3.2.1</span>
+                  <strong>Schwi v2</strong>
+                  <span>All-in-One After Effects + AI Lokal</span>
+                </button>
+                <button type="button" class="vt-card" data-vt-id="kurv" style="view-transition-name: card-kurv">
+                  <span class="vt-ver">v1.0.1</span>
+                  <strong>Kurv</strong>
+                  <span>Motion Curves &amp; 149+ Motion Lab</span>
+                </button>
+                <button type="button" class="vt-card" data-vt-id="sd" style="view-transition-name: card-sd">
+                  <span class="vt-ver">v2.0</span>
+                  <strong>Studio Download</strong>
+                  <span>4K/8K Downloader + Timeline Trimmer</span>
+                </button>
+              </div>
+              <div class="vt-detail" id="vt-detail" hidden></div>
+            </div>
+          </div>
+
+          <!-- 6B: Infinite Spatial Pan & Zoom Canvas -->
+          <div class="native-block">
+            <div class="native-subhead">
+              <h3>B. Infinite Spatial Workspace (Drag untuk Geser · Tombol / Scroll untuk Zoom)</h3>
+              <div class="spatial-tools">
+                <button type="button" class="btn btn-sm btn-outline" id="sp-out">−</button>
+                <span class="hud-chip" id="sp-zoom-lbl">100%</span>
+                <button type="button" class="btn btn-sm btn-outline" id="sp-in">+</button>
+                <button type="button" class="btn btn-sm btn-outline" id="sp-reset">Reset</button>
+              </div>
+            </div>
+            <div class="spatial-viewport" id="spatial-viewport">
+              <div class="spatial-world" id="spatial-world">
+                <svg class="spatial-wires" viewBox="0 0 1120 340" aria-hidden="true">
+                  <path d="M240 165 L 295 165" />
+                  <path d="M515 165 L 570 165" />
+                  <path d="M790 165 L 845 165" />
+                </svg>
+                <div class="sp-node" style="left: 20px; top: 96px;">
+                  <span class="sp-tag">01 · AMBIL KLIP</span>
+                  <strong>Studio Download v2.0</strong>
+                  <p>Unduh footage 4K/8K &amp; potong kasar langsung di timeline.</p>
+                </div>
+                <div class="sp-node sp-node--primary" style="left: 295px; top: 96px;">
+                  <span class="sp-tag">02 · PRE-PROCESS AI</span>
+                  <strong>Motiq v1.3.3</strong>
+                  <p>Pisah scene otomatis, buang deadframe, &amp; halusin gerakan.</p>
+                </div>
+                <div class="sp-node" style="left: 570px; top: 96px;">
+                  <span class="sp-tag">03 · EDIT TIMELINE</span>
+                  <strong>After Effects (Schwi + Kurv)</strong>
+                  <p>Beat Sync, hapus background lokal, &amp; atur kurva easing.</p>
+                </div>
+                <div class="sp-node sp-node--accent" style="left: 845px; top: 96px;">
+                  <span class="sp-tag">04 · TAYANG</span>
+                  <strong>TikTok @em.n.ef</strong>
+                  <p>Hasil editan tayang &amp; preset dibagikan ke Haru Squad.</p>
+                </div>
+              </div>
+              <span class="stage-badge stage-badge--light">Drag area ini untuk Pan · Ctrl+Scroll / tombol +/- untuk Zoom</span>
+            </div>
+          </div>
+
+          <!-- 6C: Pure CSS @property Houdini Border Beam + mix-blend-mode: difference -->
+          <div class="native-block">
+            <div class="native-subhead">
+              <h3>C. Pure CSS <code>@property</code> Light Beam + <code>mix-blend-mode: difference</code> (0 JS!)</h3>
+            </div>
+            <div class="houdini-row">
+              <div class="beam-card">
+                <div class="beam-card-inner">
+                  <span class="exp-num">CSS Houdini @property</span>
+                  <h4>Cahaya Pinggir Berputar 100% CSS</h4>
+                  <p>Dianimasikan murni lewat <code>@property --beam-angle</code> dan <code>conic-gradient</code> tanpa 1 baris JavaScript pun.</p>
+                </div>
+              </div>
+
+              <div class="diff-card" id="diff-card">
+                <div class="diff-split" aria-hidden="true"></div>
+                <div class="diff-orb" id="diff-orb" aria-hidden="true"></div>
+                <div class="diff-text">EmEF · CONTRAST</div>
+                <span class="diff-hint">Hover untuk menggeser lingkaran difference-blend</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORTLIST SUMMARY -->
+    <section class="section" id="shortlist" aria-labelledby="shortlist-h2">
+      <div class="wrap">
+        <div class="exp-panel shortlist-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">Ringkasan Pilihanmu (Gabungan Batch 2 &amp; Batch 3)</p>
+              <h2 id="shortlist-h2">Daftar Efek Favorit untuk Website EmEF</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="copy-shortlist-btn">Salin Daftar Favorit</button>
+          </div>
+          <div class="shortlist-chips" id="shortlist-chips"></div>
+          <p class="shortlist-hint" id="shortlist-hint">Klik tombol "☆ Simpan" di eksperimen mana saja untuk mencatatnya di sini.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="wrap lab-footer-inner">
+      <p><strong>EmEF Creative Lab · Batch 3</strong> · Eksperimen lokal terpisah (<a class="inline-link" href="index.html">Kembali ke Batch 2</a>).</p>
+      <a class="inline-link" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="batch3.js"></script>
+</body>
+</html>

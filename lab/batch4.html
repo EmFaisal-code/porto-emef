@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmEF · Creative Engineering Lab Batch 4</title>
+  <meta name="description" content="Batch 4 eksperimen web engineering: Command Palette Ctrl+K & Micro-SFX, Before/After Split Comparison, 3D Depth-Map Parallax + Bayer Dither/Halftone, 3D Raymarching Glass Refraction, Zero-JS Scroll-Driven 3D Stack, Resizable Editor Split-Pane, dan HD GPU Ping-Pong FBO Fluid.">
+  <meta name="theme-color" content="#ECE4D5">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="batch4.css">
+  <script>(function(){var d=document.documentElement;var t=null,m=null;try{t=localStorage.getItem('emef-lab-theme');m=localStorage.getItem('emef-lab-motion');}catch(e){}if(t==='dark'){d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.dataset.motion='off';}})();</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="lab-header">
+    <div class="lab-nav">
+      <a class="lab-brand" href="#top">
+        <span class="lab-brand-name">EmEF</span>
+        <span class="lab-brand-tag">Lab Batch 4</span>
+      </a>
+
+      <nav class="lab-links" aria-label="Daftar eksperimen Batch 4">
+        <a href="batch3.html">← Batch 3</a>
+        <a href="#exp-cmdk">01 Ctrl+K</a>
+        <a href="#exp-compare">02 Compare</a>
+        <a href="#exp-depth">03 Depth/Dither</a>
+        <a href="#exp-raymarch">04 Raymarch</a>
+        <a href="#exp-stack">05 Stack/Pane</a>
+        <a href="#exp-fluidhd">06 HD Fluid</a>
+      </nav>
+
+      <div class="lab-controls">
+        <button type="button" class="ctrl-btn" id="cmdk-open-btn" title="Buka Command Palette (Ctrl + K)">
+          <span>⌘K</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="sfx-toggle" aria-pressed="false" title="Aktifkan suara mikro klik UI (Web Audio)">
+          <span id="sfx-text">SFX: Off</span>
+        </button>
+
+        <span class="fps-pill" id="fps-readout" aria-live="off">FPS: --</span>
+
+        <button type="button" class="ctrl-btn" id="motion-toggle" aria-pressed="false" title="Matikan semua animasi dan WebGL">
+          <span id="motion-text">Motion: On</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Ganti tema terang/gelap">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO + EXP 01: CTRL+K COMMAND PALETTE + TACTILE MICRO-SFX -->
+    <section class="lab-hero" id="exp-cmdk" aria-labelledby="b4-h1">
+      <div class="wrap">
+        <div class="hero-top">
+          <p class="kicker">Batch 4 · Toolmaker UX + VFX Shaders + Pure-Math 3D Raymarching + HD GPU Fluid</p>
+          <h1 id="b4-h1" class="hero-title">Studio-Grade Lab.</h1>
+          <p class="hero-lead">
+            Enam teknik baru yang sangat relevan untuk portofolio kreator video &amp; pembuat tools, plus upgrade <strong>HD GPU Ping-Pong Fluid</strong> (resolusi 512px) dan perbaikan <strong>Mini-Kurv</strong> di <a class="inline-link" href="batch3.html#exp-kurv">Batch 3</a> (handle <em>Overshoot</em> kini 100% di dalam kotak!).
+          </p>
+        </div>
+
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">01 / Power-User Navigation + Synthesized Web Audio Micro-SFX</p>
+              <h2>Command Palette (<code>Ctrl + K</code>) &amp; Tactile UI Sounds</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="btn btn-sm btn-primary" id="cmdk-hero-btn">Buka Command Palette (Ctrl+K)</button>
+              <button type="button" class="fav-btn" data-fav="B4-01. Ctrl+K Command Palette" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Ciri khas situs <em>toolmaker</em> modern seperti Linear &amp; Raycast: tekan <strong><code>Ctrl + K</code></strong> kapan saja di halaman ini untuk membuka kotak perintah cepat (cari tools, lompat section, ganti tema, salin email, dll) lewat keyboard (<code>↑</code> <code>↓</code> <code>Enter</code> <code>Esc</code>). Aktifkan juga tombol <strong>SFX: On</strong> di bawah untuk mendengar klik mekanis sintetis super halus (8ms, 0 file MP3) setiap kali berinteraksi!
+          </p>
+
+          <div class="cmdk-demo-bar">
+            <button type="button" class="btn btn-outline" id="sfx-demo-toggle">Nyalakan / Matikan Micro-SFX</button>
+            <button type="button" class="btn btn-ghost" data-sfx-test="tick">Tes Suara Tick Timeline</button>
+            <button type="button" class="btn btn-ghost" data-sfx-test="click">Tes Suara Klik Switch</button>
+            <button type="button" class="btn btn-ghost" data-sfx-test="chime">Tes Suara Konfirmasi</button>
+            <span class="hud-chip hud-chip--muted" id="cmdk-last-action">Aksi terakhir: Belum ada</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>Accessible <code>role="dialog"</code> Fuzzy Filter + Keyboard Trap + 10ms Web Audio Envelope Synthesis</dd></div>
+            <div><dt>Etika UX</dt><dd>Suara selalu <strong>mati secara default</strong> sampai user mengaktifkannya; 0 file audio yang diunduh</dd></div>
+            <div><dt>Kesiapan</dt><dd>Sangat cocok dipasang langsung ke situs utama EmEF sebagai shortcut power-user</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 02: BEFORE / AFTER INTERACTIVE COMPARISON SLIDER -->
+    <section class="section" id="exp-compare" aria-labelledby="cmp-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">02 / Zero-WebGL VFX &amp; Upscale Proof</p>
+              <h2 id="cmp-h2">Before / After Interactive Split Comparison</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="seg-btn" id="cmp-follow-btn" aria-pressed="false">Ikuti Mouse Otomatis</button>
+              <button type="button" class="fav-btn" data-fav="B4-02. Before/After Comparison" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Cara paling efektif memamerkan <strong>Motiq AI Upscale</strong> atau <strong>Color Match Schwi v2</strong>: geser garis tengah kiri-kanan (atau tekan tombol panah keyboard) untuk membandingkan langsung <strong>Before (mentah / blur low-res)</strong> vs <strong>After (tajam penuh)</strong>. 0 WebGL, 100% tajam di semua layar!
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="Pilih skenario perbandingan">
+            <button type="button" class="seg-btn is-active" data-cmp-mode="upscale" aria-pressed="true">Simulasi AI Upscale (Blur vs Tajam)</button>
+            <button type="button" class="seg-btn" data-cmp-mode="grade" aria-pressed="false">Simulasi Color Grade (Flat Log vs Graded)</button>
+          </div>
+
+          <div class="cmp-stage" id="cmp-stage" data-mode="upscale">
+            <img class="cmp-img cmp-after" src="img/motiq-detect-frame.webp" alt="Hasil akhir Motiq tajam penuh" width="1600" height="1029">
+            <div class="cmp-before-wrap" id="cmp-before-wrap">
+              <img class="cmp-img cmp-before" src="img/motiq-detect-frame.webp" alt="" aria-hidden="true" width="1600" height="1029">
+            </div>
+            <span class="cmp-tag cmp-tag--left" id="cmp-label-l">BEFORE · Source Low-Res</span>
+            <span class="cmp-tag cmp-tag--right" id="cmp-label-r">AFTER · Motiq Sharp</span>
+            <div class="cmp-divider" id="cmp-divider" role="slider" tabindex="0" aria-label="Geser perbandingan Before dan After" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <span class="cmp-knob" aria-hidden="true">◂ ▸</span>
+            </div>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Teknik</dt><dd>GPU-accelerated <code>clip-path: inset()</code> + Accessible ARIA Slider (Mouse, Touch &amp; Arrow Keys)</dd></div>
+            <div><dt>Penerapan Nyata</dt><dd>Nanti tinggal masukkan 2 gambar asli (klip mentah vs hasil render Motiq) untuk bukti kualitas instan</dd></div>
+            <div><dt>Beban</dt><dd>~2 KB JS, 0 WebGL, 0% idle CPU</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 03: 3D DEPTH-MAP PARALLAX + BAYER DITHER / HALFTONE SPOTLIGHT -->
+    <section class="section" id="exp-depth" aria-labelledby="depth-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">03 / WebGL2 Displacement &amp; Editorial Post-Processing Shader</p>
+              <h2 id="depth-h2">3D Depth-Map Parallax · Bayer Dither · Halftone Lens</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B4-03. Depth Parallax & Dither Lens" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Tiga shader visual yang benar-benar beda rasa: (1) <strong>3D Depth-Map Parallax</strong> menggeser piksel sesuai peta kedalaman layaknya fitur <em>Depth Map 3D Schwi v2</em> sehingga gambar 2D terasa punya ruang 3D saat mouse bergerak; (2) <strong>Bayer Dither Lens</strong> mengubah gambar ke pola cetak retro 2-warna (Cobalt + Sand) yang kembali penuh warna di bawah kursor; (3) <strong>Halftone Magazine Lens</strong> dengan titik raster cetak dinamis!
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="Pilih mode shader gambar">
+            <button type="button" class="seg-btn is-active" data-depth-mode="0" aria-pressed="true">3D Depth Parallax</button>
+            <button type="button" class="seg-btn" data-depth-mode="1" aria-pressed="false">Bayer Dither Lens (Cobalt/Sand)</button>
+            <button type="button" class="seg-btn" data-depth-mode="2" aria-pressed="false">Halftone Print Lens</button>
+            <button type="button" class="seg-btn" data-depth-mode="3" aria-pressed="false">Inspeksi Peta Depth (Hitam-Putih)</button>
+          </div>
+
+          <div class="luma-stage" id="depth-stage">
+            <canvas id="depth-canvas" aria-label="Kanvas WebGL2 Depth-Map Parallax, Bayer Dither, dan Halftone"></canvas>
+            <span class="stage-badge" id="depth-badge">Gerakkan mouse di gambar · Mode: 3D Depth-Map Parallax</span>
+          </div>
+
+          <dl class="tech-facts">
+            <div><dt>Mode Depth Map</dt><dd><code>uv += mouse * depth * 0.032</code> (pakai depth map asli dari Schwi v2 nanti hasilnya bakal seperti 3D beneran!)</dd></div>
+            <div><dt>Mode Dither / Halftone</dt><dd>4x4 Ordered Bayer Matrix + luminance dot radius + circular cursor reveal lens</dd></div>
+            <div><dt>Beban</dt><dd>1 Fragment Shader ringan, berhenti otomatis saat keluar layar</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 04: REAL-TIME 3D RAYMARCHING GLASS REFRACTION (0 POLYGONS!) -->
+    <section class="section section--dark-band" id="exp-raymarch" aria-labelledby="ray-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">04 / Pure-Math 3D Raymarching · 0 Polygons · Snell's Law Refraction</p>
+            <h2 id="ray-h2" class="inv-heading">Real-Time 3D Raymarching Glass &amp; Dispersion</h2>
+          </div>
+          <div class="head-right">
+            <label class="slider-wrap">
+              <span>Dispersi Prisma</span>
+              <input type="range" id="ray-disp" min="0" max="0.16" step="0.01" value="0.06">
+              <output id="ray-disp-val">0.06</output>
+            </label>
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="B4-04. 3D Raymarching Glass" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Tidak ada 1 pun poligon, segitiga, atau file model 3D di sini! Cincin kaca dan inti kristal di bawah ini dihitung murni oleh rumus jarak 3D (<em>Signed Distance Function</em>) menggunakan teknik <strong>Sphere-Tracing Raymarching</strong> di GPU, lengkap dengan <strong>pembiasan cahaya Hukum Snell (<code>refract</code>)</strong> dan <strong>dispersi prisma RGB</strong> yang membelokkan garis-garis latar di belakang kaca secara real-time. Gerakkan mouse untuk memutar sudut pandangnya!
+        </p>
+
+        <div class="canvas-stage canvas-stage--tall" id="ray-stage">
+          <canvas id="ray-canvas" aria-label="Objek kaca 3D Raymarching dengan pembiasan cahaya real-time"></canvas>
+          <span class="stage-badge">0 Poligon · 48-step 3D Raymarching + Chromatic Glass Refraction</span>
+        </div>
+
+        <dl class="tech-facts tech-facts--inv">
+          <div><dt>Algoritma</dt><dd>48-step Sphere Tracing on 3D Torus + Octahedron SDF + Snell Refraction (IOR 1.45) + RGB Dispersion</dd></div>
+          <div><dt>Kenapa Beda dari Three.js?</dt><dd>Permukaan lengkungnya mulus matematis tak terhingga tanpa sudut poligon dan kodenya cuma ~4 KB</dd></div>
+          <div><dt>Optimasi</dt><dd>Render resolusi 0.65x + pause otomatis via <code>IntersectionObserver</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXP 05: ZERO-JS CSS SCROLL-DRIVEN 3D STACK + RESIZABLE SPLIT-PANE EDITOR -->
+    <section class="section" id="exp-stack" aria-labelledby="stack-h2">
+      <div class="wrap">
+        <div class="exp-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">05 / Modern CSS &amp; Desktop-Grade Workspace UI</p>
+              <h2 id="stack-h2">Zero-JS Scroll-Driven 3D Stack &amp; Resizable AE Split-Pane</h2>
+            </div>
+            <div class="head-right">
+              <button type="button" class="fav-btn" data-fav="B4-05. CSS Scroll Stack & Split-Pane" aria-pressed="false">☆ Simpan</button>
+            </div>
+          </div>
+
+          <p class="exp-desc">
+            Dua teknik layout modern yang langsung terasa elegan tanpa WebGL: (A) <strong>Zero-JS CSS Scroll-Driven 3D Stack</strong> di mana kartu menempel (<code>position: sticky</code>) lalu menyusut ke belakang secara 3D murni lewat CSS <code>animation-timeline: view()</code>, dan (B) <strong>Resizable Split-Pane Workspace</strong> yang batas panelnya bisa kamu <strong>tarik kiri-kanan &amp; atas-bawah</strong> persis seperti antarmuka After Effects / Motiq!
+          </p>
+
+          <!-- 5A: Zero-JS CSS Scroll-Driven Card Stack -->
+          <div class="sub-block">
+            <div class="native-subhead">
+              <h3>A. Zero-JS CSS Scroll-Driven 3D Stack (Scroll perlahan melewati 4 kartu ini!)</h3>
+              <span class="hud-chip hud-chip--muted">0 Baris JavaScript · 100% CSS Compositor</span>
+            </div>
+            <div class="css-stack">
+              <article class="stack-card stack-card--1">
+                <span class="stack-idx">01 / MOTIQ v1.3.3</span>
+                <h4>Video AI Lokal 1000+ FPS</h4>
+                <p>AI Interpolate, AI Upscale, Scene Split 2D/3D, dan Detect Frame dengan kotak fokus ROI langsung di GPU PC.</p>
+              </article>
+              <article class="stack-card stack-card--2">
+                <span class="stack-idx">02 / SCHWI v2 v3.2.1</span>
+                <h4>Panel All-in-One After Effects</h4>
+                <p>Beat Sync otomatis, hapus background lokal, Audio Upscale 48kHz, Depth Map 3D, dan Color Match dalam 1 panel.</p>
+              </article>
+              <article class="stack-card stack-card--3">
+                <span class="stack-idx">03 / KURV v1.0.1</span>
+                <h4>Editor Kurva &amp; Motion Lab</h4>
+                <p>Grafik kurva Bezier, Elastic/Bounce, pratinjau langsung, dan 149+ preset animasi teks &amp; objek.</p>
+              </article>
+              <article class="stack-card stack-card--4">
+                <span class="stack-idx">04 / STUDIO DOWNLOAD v2.0</span>
+                <h4>Media Downloader &amp; Trimmer</h4>
+                <p>Unduh video/audio multi-platform tanpa watermark, format ProRes 422, dan potong langsung di timeline.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 5B: Resizable AE / Motiq Split-Pane Workspace -->
+          <div class="sub-block">
+            <div class="native-subhead">
+              <h3>B. Resizable Split-Pane Workspace (Tarik garis pembatas panel di bawah!)</h3>
+              <button type="button" class="btn btn-sm btn-outline" id="pane-reset-btn">Reset Ukuran Panel</button>
+            </div>
+
+            <div class="ae-workspace" id="ae-workspace">
+              <div class="ae-top" id="ae-top">
+                <div class="ae-pane ae-sidebar" id="ae-left">
+                  <span class="ae-pane-title">TOOLS</span>
+                  <ul>
+                    <li class="is-on">Motiq · Detect Frame</li>
+                    <li>Schwi v2 · Beat Sync</li>
+                    <li>Kurv · Speed Graph</li>
+                    <li>Studio DL · Trimmer</li>
+                  </ul>
+                </div>
+
+                <div class="ae-gutter-v" id="ae-gutter-v" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Geser lebar panel kiri"></div>
+
+                <div class="ae-pane ae-viewer">
+                  <span class="ae-pane-title">COMP VIEWER · 1440p 60fps</span>
+                  <div class="ae-viewer-frame">
+                    <img src="img/motiq-detect-frame.webp" alt="Preview di dalam resizable viewer" width="1600" height="1029">
+                  </div>
+                </div>
+              </div>
+
+              <div class="ae-gutter-h" id="ae-gutter-h" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Geser tinggi panel timeline"></div>
+
+              <div class="ae-pane ae-timeline" id="ae-bottom">
+                <span class="ae-pane-title">TIMELINE · 00:00:12:08</span>
+                <div class="ae-tracks">
+                  <div class="ae-track"><span>V2 · AI_Interpolate</span><i style="left:12%;width:58%"></i></div>
+                  <div class="ae-track"><span>V1 · Source_4K.mp4</span><i style="left:4%;width:84%"></i></div>
+                  <div class="ae-track"><span>A1 · Beat_Sync_48kHz</span><i style="left:8%;width:74%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXP 06: HD GPU PING-PONG FBO NAVIER-STOKES FLUID (UPGRADE BATCH 3!) -->
+    <section class="section section--dark-band" id="exp-fluidhd" aria-labelledby="fhd-h2">
+      <div class="wrap">
+        <div class="exp-head exp-head--inv">
+          <div>
+            <p class="exp-num exp-num--inv">06 / Upgrade Batch 3 · 100% GPU Ping-Pong Framebuffer (512px HD Dye)</p>
+            <h2 id="fhd-h2" class="inv-heading">HD GPU Navier-Stokes Fluid Simulation</h2>
+          </div>
+          <div class="head-right">
+            <span class="hud-chip hud-chip--inv" id="fhd-info">Mengecek FBO GPU...</span>
+            <button type="button" class="btn btn-sm btn-inv" id="fhd-splat-btn">Suntik Pusaran HD</button>
+            <button type="button" class="fav-btn fav-btn--inv" data-fav="B4-06. HD GPU Fluid FBO" aria-pressed="false">☆ Simpan</button>
+          </div>
+        </div>
+
+        <p class="inv-desc">
+          Versi perbaikan langsung dari komplainmu soal fluid Batch 3 yang buram! Sekarang seluruh solver <em>Navier-Stokes</em> (6 shader terpisah: <em>Splat</em>, <em>Curl</em>, <em>Vorticity</em>, <em>Divergence</em>, <em>Pressure Jacobi</em>, <em>Gradient Subtract</em>, dan <em>Advection</em>) berjalan <strong>100% di GPU dengan tekstur Dye 512px</strong>. Coba bandingkan ketajaman sulur pusaran tintanya saat kamu menggeser mouse!
+        </p>
+
+        <div class="canvas-stage canvas-stage--tall" id="fhd-stage">
+          <canvas id="fhd-canvas" aria-label="Simulasi fluida HD GPU Ping-Pong FBO"></canvas>
+          <span class="stage-badge">100% GPU Ping-Pong FBO · Geser kursor cepat untuk melihat sulur fluida HD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORTLIST SUMMARY -->
+    <section class="section" id="shortlist" aria-labelledby="shortlist-h2">
+      <div class="wrap">
+        <div class="exp-panel shortlist-panel">
+          <div class="exp-head">
+            <div>
+              <p class="exp-num">Ringkasan Pilihanmu (Gabungan Batch 2, 3 &amp; 4)</p>
+              <h2 id="shortlist-h2">Daftar Efek Favorit untuk Website EmEF</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="copy-shortlist-btn">Salin Daftar Favorit</button>
+          </div>
+          <div class="shortlist-chips" id="shortlist-chips"></div>
+          <p class="shortlist-hint" id="shortlist-hint">Klik tombol "☆ Simpan" di eksperimen mana saja untuk mencatatnya di sini.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="wrap lab-footer-inner">
+      <p><strong>EmEF Creative Lab · Batch 4</strong> · <a class="inline-link" href="index.html">Batch 2</a> · <a class="inline-link" href="batch3.html">Batch 3</a> · <a class="inline-link" href="batch5.html">Batch 5 →</a></p>
+      <a class="inline-link" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="cmdk-overlay" id="cmdk-overlay" hidden>
+    <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmdk-input-row">
+        <span class="cmdk-prompt" aria-hidden="true">⌘</span>
+        <input type="text" id="cmdk-input" placeholder="Ketik perintah (mis. 'motiq', 'dark', 'fluid', 'email', 'sfx')..." autocomplete="off">
+        <kbd class="cmdk-esc">ESC</kbd>
+      </div>
+      <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+      <div class="cmdk-foot">
+        <span>↑↓ Navigasi · Enter Pilih · Esc Tutup</span>
+        <span>EmEF Command Palette</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="batch4.js"></script>
+</body>
+</html>

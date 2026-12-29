@@ -2,6 +2,7 @@ mod content;
 mod render;
 mod script;
 mod server;
+#[allow(dead_code)]
 mod skyline;
 mod styles;
 
@@ -21,7 +22,18 @@ fn copy_dir_files(src: &Path, dst: &Path) -> io::Result<u64> {
         let path = entry.path();
         if path.is_file() {
             let dest = dst.join(entry.file_name());
-            total += fs::copy(&path, &dest)?;
+            let src_meta = fs::metadata(&path)?;
+            let needs_copy = match fs::metadata(&dest) {
+                Ok(dst_meta) => {
+                    dst_meta.len() != src_meta.len()
+                        || dst_meta.modified().ok() != src_meta.modified().ok()
+                }
+                Err(_) => true,
+            };
+            if needs_copy {
+                fs::copy(&path, &dest)?;
+            }
+            total += src_meta.len();
         }
     }
     Ok(total)
@@ -50,14 +62,17 @@ fn build_site(dist: &Path) -> io::Result<()> {
     fs::write(img_dst.join("icon.svg"), render::ICON_SVG.as_bytes())?;
 
     let img_bytes = copy_dir_files(Path::new("static/img"), &img_dst)?;
+    let fx_js_bytes = copy_dir_files(Path::new("static/js"), &assets_dir.join("js"))?;
+    let song_bytes = copy_dir_files(Path::new("static/song"), &assets_dir.join("song"))?;
 
-    let code_kb = (html.len() + css.len() + js.len()) as f64 / 1024.0;
+    let code_kb = (html.len() + css.len() + js.len() + fx_js_bytes as usize) as f64 / 1024.0;
     let img_kb = img_bytes as f64 / 1024.0;
+    let song_mb = song_bytes as f64 / (1024.0 * 1024.0);
     println!("Built EmEF portfolio into `{}`:", dist.display());
     println!("  index.html : {:.1} KB (+ 404.html, manifest.webmanifest, robots.txt, sitemap.xml)", html.len() as f64 / 1024.0);
     println!("  style.css  : {:.1} KB", css.len() as f64 / 1024.0);
-    println!("  app.js     : {:.1} KB", js.len() as f64 / 1024.0);
-    println!("  Total code : {:.1} KB | Images: {:.1} KB", code_kb, img_kb);
+    println!("  app.js     : {:.1} KB (+ fx modules: {:.1} KB)", js.len() as f64 / 1024.0, fx_js_bytes as f64 / 1024.0);
+    println!("  Total code : {:.1} KB | Images: {:.1} KB | Songs: {:.1} MB", code_kb, img_kb, song_mb);
     Ok(())
 }
 
@@ -87,8 +102,19 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        "lab" => {
+            let lab = Path::new("lab");
+            let port = args
+                .get(2)
+                .and_then(|s| s.parse::<u16>().ok())
+                .unwrap_or(8081);
+            if let Err(err) = server::serve_dir(lab, port) {
+                eprintln!("Lab server error: {err}");
+                std::process::exit(1);
+            }
+        }
         other => {
-            eprintln!("Unknown command `{other}`. Usage:\n  cargo run --release -- build\n  cargo run --release -- serve [PORT]");
+            eprintln!("Unknown command `{other}`. Usage:\n  cargo run -- build\n  cargo run -- serve [PORT]\n  cargo run -- lab [PORT]");
             std::process::exit(2);
         }
     }
