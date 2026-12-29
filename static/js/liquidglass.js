@@ -344,10 +344,23 @@ function attachHost(host, state) {
 
 export function initLiquidGlassFrames(state) {
   const hosts = Array.from(document.querySelectorAll('[data-liquid-glass]'));
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const finePointer =
+    window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches ||
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!hosts.length || !finePointer) return { setMotion() {} };
 
-  const ctrls = hosts.map((h) => attachHost(h, state));
+  // Lazy-attach WebGL2 per host only when scrolled near viewport (keeps initial GPU contexts <= 2!)
+  const ctrls = new Map();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !ctrls.has(entry.target)) {
+        ctrls.set(entry.target, attachHost(entry.target, state));
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '300px 0px' });
+  hosts.forEach((h) => io.observe(h));
+
   return {
     setMotion(on) {
       ctrls.forEach((c) => c.setMotion(on));

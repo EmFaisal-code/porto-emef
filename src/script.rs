@@ -386,7 +386,7 @@ pub fn render_app_js() -> String {
   const closeEl = document.getElementById('kontak');
   const giantWordmark = document.getElementById('wordmark-giant');
   const cursorRing = document.getElementById('cursor-ring');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const finePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   let motiqVis = false;
   let squadVis = false;

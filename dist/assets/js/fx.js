@@ -2,15 +2,15 @@
 // EmEF Production Creative FX Coordinator (Lightweight Curated Suite)
 // ============================================================================
 
-import { initMicroSuite } from './micro.js';
-import { initOrigamiBird } from './bird.js';
-import { initLumaStage } from './luma.js';
-import { initLiquidGlassFrames } from './liquidglass.js';
-import { initMiniKurv } from './minikurv.js';
-import { initAsciiWordmark } from './ascii.js';
-import { initWorkspaceSuite } from './workspace.js';
-import { initAudioDeckPopover } from './audiodeck.js';
-import { initScrollScrub } from './scrollscrub.js';
+import { initMicroSuite } from './micro.js?v=0f7e08f8';
+import { initOrigamiBird } from './bird.js?v=0f7e08f8';
+import { initLumaStage } from './luma.js?v=0f7e08f8';
+import { initLiquidGlassFrames } from './liquidglass.js?v=0f7e08f8';
+import { initMiniKurv } from './minikurv.js?v=0f7e08f8';
+import { initAsciiWordmark } from './ascii.js?v=0f7e08f8';
+import { initWorkspaceSuite } from './workspace.js?v=0f7e08f8';
+import { initAudioDeckPopover } from './audiodeck.js?v=0f7e08f8';
+import { initScrollScrub } from './scrollscrub.js?v=0f7e08f8';
 
 const docEl = document.documentElement;
 
@@ -26,17 +26,26 @@ const fxState = {
   },
 };
 
+function safeInit(fn) {
+  try {
+    return fn(fxState);
+  } catch (err) {
+    console.warn('[EmEF FX]', err);
+    return null;
+  }
+}
+
 const modules = [
-  initMicroSuite(fxState),
-  initOrigamiBird(fxState),
-  initLumaStage(fxState),
-  initLiquidGlassFrames(fxState),
-  initMiniKurv(fxState),
-  initAsciiWordmark(fxState),
-  initWorkspaceSuite(fxState),
-  initAudioDeckPopover(fxState),
-  initScrollScrub(fxState),
-];
+  safeInit(initMicroSuite),
+  safeInit(initOrigamiBird),
+  safeInit(initLumaStage),
+  safeInit(initLiquidGlassFrames),
+  safeInit(initMiniKurv),
+  safeInit(initAsciiWordmark),
+  safeInit(initWorkspaceSuite),
+  safeInit(initAudioDeckPopover),
+  safeInit(initScrollScrub),
+].filter(Boolean);
 
 window.addEventListener('emef:motion', () => {
   const on = fxState.motion;

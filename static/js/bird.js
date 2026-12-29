@@ -348,59 +348,219 @@ const PERCH_SEL = [
 const WORKSPACE_SEL = '#mk-graph, .lg-host, .tgal-stage, #ascii-wordmark, [data-split-gutter], #audio-popover, #beat-viz-dock, .scrub-canvas-wrap';
 
 export function initOrigamiBird(state) {
-  const canvas = document.getElementById('bird-canvas');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let canvas = document.getElementById('bird-canvas');
+  const finePointer =
+    window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches ||
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!canvas || !finePointer) return { setMotion() {}, setTheme() {} };
 
-  const gl = canvas.getContext('webgl2', {
-    alpha: true, antialias: true, depth: true, premultipliedAlpha: true, powerPreference: 'low-power',
-  });
-  if (!gl) return { setMotion() {}, setTheme() {} };
-
-  let prog;
-  try {
-    prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
-    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('bird link err');
-  } catch (_) {
-    return { setMotion() {}, setTheme() {} };
-  }
-
   const geom = buildDetailedBirdGeom();
-  const vao = gl.createVertexArray();
-  const vbo = gl.createBuffer();
-  gl.bindVertexArray(vao);
-  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-  gl.bufferData(gl.ARRAY_BUFFER, geom.data, gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
-  gl.enableVertexAttribArray(1);
-  gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 12);
-  gl.enableVertexAttribArray(2);
-  gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 28, 24);
-
-  const u = {
-    proj: gl.getUniformLocation(prog, 'uProj'),
-    model: gl.getUniformLocation(prog, 'uModel'),
-    lift: gl.getUniformLocation(prog, 'uLift'),
-    sweep: gl.getUniformLocation(prog, 'uSweep'),
-    tuck: gl.getUniformLocation(prog, 'uTuck'),
-    lag: gl.getUniformLocation(prog, 'uLag'),
-    perch: gl.getUniformLocation(prog, 'uPerch'),
-    dark: gl.getUniformLocation(prog, 'uDark'),
-  };
-
-  // Dedicated 128x128 HiDPI GPU sprite (moved via CSS translate3d -> ~98% less GPU fillrate!)
   const size = 128;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.style.width = `${size}px`;
-  canvas.style.height = `${size}px`;
-  canvas.width = Math.round(size * dpr);
-  canvas.height = Math.round(size * dpr);
-  gl.viewport(0, 0, canvas.width, canvas.height);
-  gl.enable(gl.DEPTH_TEST);
+
+  let gl = null;
+  let prog = null;
+  let vao = null;
+  let u = null;
+  let ctx2d = null;
+
+  function setupCanvasDims(c) {
+    c.style.width = `${size}px`;
+    c.style.height = `${size}px`;
+    c.width = Math.round(size * dpr);
+    c.height = Math.round(size * dpr);
+  }
+
+  function initWebGL2() {
+    const context = canvas.getContext('webgl2', {
+      alpha: true, antialias: true, depth: true, premultipliedAlpha: true, powerPreference: 'low-power',
+    });
+    if (!context) return false;
+    try {
+      const p = context.createProgram();
+      context.attachShader(p, compile(context, context.VERTEX_SHADER, VS));
+      context.attachShader(p, compile(context, context.FRAGMENT_SHADER, FS));
+      context.linkProgram(p);
+      if (!context.getProgramParameter(p, context.LINK_STATUS)) throw new Error('bird link err');
+
+      const v = context.createVertexArray();
+      const b = context.createBuffer();
+      context.bindVertexArray(v);
+      context.bindBuffer(context.ARRAY_BUFFER, b);
+      context.bufferData(context.ARRAY_BUFFER, geom.data, context.STATIC_DRAW);
+      context.enableVertexAttribArray(0);
+      context.vertexAttribPointer(0, 3, context.FLOAT, false, 28, 0);
+      context.enableVertexAttribArray(1);
+      context.vertexAttribPointer(1, 3, context.FLOAT, false, 28, 12);
+      context.enableVertexAttribArray(2);
+      context.vertexAttribPointer(2, 1, context.FLOAT, false, 28, 24);
+
+      setupCanvasDims(canvas);
+      context.viewport(0, 0, canvas.width, canvas.height);
+      context.enable(context.DEPTH_TEST);
+
+      gl = context;
+      prog = p;
+      vao = v;
+      u = {
+        proj: gl.getUniformLocation(prog, 'uProj'),
+        model: gl.getUniformLocation(prog, 'uModel'),
+        lift: gl.getUniformLocation(prog, 'uLift'),
+        sweep: gl.getUniformLocation(prog, 'uSweep'),
+        tuck: gl.getUniformLocation(prog, 'uTuck'),
+        lag: gl.getUniformLocation(prog, 'uLag'),
+        perch: gl.getUniformLocation(prog, 'uPerch'),
+        dark: gl.getUniformLocation(prog, 'uDark'),
+      };
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function switchTo2D() {
+    gl = null;
+    // A canvas bound to WebGL cannot also return a 2D context, so replace cleanly in-place
+    const next = document.createElement('canvas');
+    next.id = canvas.id;
+    next.className = canvas.className;
+    next.setAttribute('aria-hidden', 'true');
+    setupCanvasDims(next);
+    next.style.transform = canvas.style.transform;
+    next.style.opacity = canvas.style.opacity;
+    if (canvas.parentNode) canvas.parentNode.replaceChild(next, canvas);
+    canvas = next;
+    ctx2d = canvas.getContext('2d');
+    if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  if (!initWebGL2()) {
+    switchTo2D();
+    if (!ctx2d) return { setMotion() {}, setTheme() {} };
+  } else {
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (!ctx2d) switchTo2D();
+    });
+  }
+
+  // Pure CPU 3D-projected fallback (renders identical 112-facet Origami Swallow if WebGL2 is off/lost!)
+  const MAT_LIGHT = [
+    [10, 46, 148],
+    [36, 102, 235],
+    [6, 18, 64],
+    [204, 222, 250],
+    [219, 158, 41],
+  ];
+  const MAT_DARK = [
+    [143, 184, 245],
+    [214, 227, 250],
+    [66, 138, 255],
+    [245, 235, 214],
+    [250, 214, 112],
+  ];
+  const triCount = (geom.count / 3) | 0;
+  const sortList = new Array(triCount);
+  for (let i = 0; i < triCount; i++) {
+    sortList[i] = { z: 0, x0: 0, y0: 0, x1: 0, y1: 0, x2: 0, y2: 0, col: '' };
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function deformCpu(px0, py0, pz0, uLift, uSweep, uTuck, uLag, uPerch) {
+    let x = px0, y = py0, z = pz0;
+    if (x < -0.78) {
+      const tAng = -0.14 * uPerch;
+      const ct = Math.cos(tAng), st = Math.sin(tAng);
+      const tx = x + 0.78, ty = y - 0.14;
+      return [-0.78 + tx * ct - ty * st, 0.14 + tx * st + ty * ct, z];
+    }
+    const side = z < 0 ? -1 : 1;
+    const d = Math.abs(z) - 0.25;
+    if (d <= 0) return [x, y, z];
+    const w = smoothstep(0, 1.32, d);
+    const far = clamp(d / 2.35, 0, 1);
+    const a = uSweep * w;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const qx0 = x - 0.34, qy0 = d * (1 - uTuck * 0.52 * w);
+    const qx = qx0 * ca - qy0 * sa, qy = qx0 * sa + qy0 * ca;
+    const b = (uLift + uLag * far) * w;
+    const cb = Math.cos(b), sb = Math.sin(b);
+    const rx0 = y - 0.14;
+    const rx = rx0 * cb + qy * sb, ry = -rx0 * sb + qy * cb;
+    return [0.34 + qx, 0.14 + rx, side * (0.25 + ry)];
+  }
+
+  function render2d(model, uLift, uSweep, uTuck, uLag, uPerch, dark) {
+    if (!ctx2d) return;
+    ctx2d.clearRect(0, 0, size, size);
+    const data = geom.data;
+    const pal = dark ? MAT_DARK : MAT_LIGHT;
+    const half = size * 0.5;
+    const m0 = model[0], m1 = model[1], m2 = model[2];
+    const m4 = model[4], m5 = model[5], m6 = model[6];
+    const m8 = model[8], m9 = model[9], m10 = model[10];
+    const m12 = model[12], m13 = model[13], m14 = model[14];
+    const l1x = -0.42, l1y = 0.71, l1z = 0.56;
+
+    for (let i = 0; i < triCount; i++) {
+      const o = i * 21;
+      const p0 = deformCpu(data[o], data[o + 1], data[o + 2], uLift, uSweep, uTuck, uLag, uPerch);
+      const p1 = deformCpu(data[o + 7], data[o + 8], data[o + 9], uLift, uSweep, uTuck, uLag, uPerch);
+      const p2 = deformCpu(data[o + 14], data[o + 15], data[o + 16], uLift, uSweep, uTuck, uLag, uPerch);
+
+      const x0 = m0 * p0[0] + m4 * p0[1] + m8 * p0[2] + m12;
+      const y0 = m1 * p0[0] + m5 * p0[1] + m9 * p0[2] + m13;
+      const z0 = m2 * p0[0] + m6 * p0[1] + m10 * p0[2] + m14;
+
+      const x1 = m0 * p1[0] + m4 * p1[1] + m8 * p1[2] + m12;
+      const y1 = m1 * p1[0] + m5 * p1[1] + m9 * p1[2] + m13;
+      const z1 = m2 * p1[0] + m6 * p1[1] + m10 * p1[2] + m14;
+
+      const x2 = m0 * p2[0] + m4 * p2[1] + m8 * p2[2] + m12;
+      const y2 = m1 * p2[0] + m5 * p2[1] + m9 * p2[2] + m13;
+      const z2 = m2 * p2[0] + m6 * p2[1] + m10 * p2[2] + m14;
+
+      const ux = x1 - x0, uy = y1 - y0, uz = z1 - z0;
+      const vx0 = x2 - x0, vy0 = y2 - y0, vz0 = z2 - z0;
+      let nx = uy * vz0 - uz * vy0;
+      let ny = uz * vx0 - ux * vz0;
+      let nz = ux * vy0 - uy * vx0;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+
+      const diff = Math.max(0, nx * l1x + ny * l1y + nz * l1z);
+      const shade = 0.42 + 0.68 * diff;
+      const matIdx = clamp(Math.round(data[o + 6]), 0, 4);
+      const rgb = pal[matIdx];
+      const r = Math.min(255, Math.round(rgb[0] * shade));
+      const g = Math.min(255, Math.round(rgb[1] * shade));
+      const b = Math.min(255, Math.round(rgb[2] * shade));
+
+      const slot = sortList[i];
+      slot.z = (z0 + z1 + z2) / 3;
+      slot.x0 = half + x0; slot.y0 = half - y0;
+      slot.x1 = half + x1; slot.y1 = half - y1;
+      slot.x2 = half + x2; slot.y2 = half - y2;
+      slot.col = `rgb(${r},${g},${b})`;
+    }
+
+    sortList.sort((a, b) => a.z - b.z);
+    for (let i = 0; i < triCount; i++) {
+      const t = sortList[i];
+      ctx2d.fillStyle = t.col;
+      ctx2d.beginPath();
+      ctx2d.moveTo(t.x0, t.y0);
+      ctx2d.lineTo(t.x1, t.y1);
+      ctx2d.lineTo(t.x2, t.y2);
+      ctx2d.closePath();
+      ctx2d.fill();
+    }
+  }
 
   const proj = mat4Ortho(-size / 2, size / 2, -size / 2, size / 2, -320, 320);
   const baseScale = size * 0.168;
@@ -634,19 +794,24 @@ export function initOrigamiBird(state) {
       baseScale * (1 + breathe)
     );
 
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(prog);
-    gl.bindVertexArray(vao);
-    gl.uniformMatrix4fv(u.proj, false, proj);
-    gl.uniformMatrix4fv(u.model, false, model);
-    gl.uniform1f(u.lift, uLift);
-    gl.uniform1f(u.sweep, uSweep);
-    gl.uniform1f(u.tuck, uTuck);
-    gl.uniform1f(u.lag, uLag);
-    gl.uniform1f(u.perch, perchBlend);
-    gl.uniform1f(u.dark, state.dark ? 1.0 : 0.0);
-    gl.drawArrays(gl.TRIANGLES, 0, geom.count);
+    if (gl && !gl.isContextLost()) {
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
+      gl.uniformMatrix4fv(u.proj, false, proj);
+      gl.uniformMatrix4fv(u.model, false, model);
+      gl.uniform1f(u.lift, uLift);
+      gl.uniform1f(u.sweep, uSweep);
+      gl.uniform1f(u.tuck, uTuck);
+      gl.uniform1f(u.lag, uLag);
+      gl.uniform1f(u.perch, perchBlend);
+      gl.uniform1f(u.dark, state.dark ? 1.0 : 0.0);
+      gl.drawArrays(gl.TRIANGLES, 0, geom.count);
+    } else {
+      if (!ctx2d) switchTo2D();
+      render2d(model, uLift, uSweep, uTuck, uLag, perchBlend, state.dark);
+    }
 
     canvas.style.transform = `translate3d(${(px - size / 2).toFixed(1)}px, ${(py - size / 2).toFixed(1)}px, 0)`;
     rafId = requestAnimationFrame(frame);

@@ -26,17 +26,26 @@ const fxState = {
   },
 };
 
+function safeInit(fn) {
+  try {
+    return fn(fxState);
+  } catch (err) {
+    console.warn('[EmEF FX]', err);
+    return null;
+  }
+}
+
 const modules = [
-  initMicroSuite(fxState),
-  initOrigamiBird(fxState),
-  initLumaStage(fxState),
-  initLiquidGlassFrames(fxState),
-  initMiniKurv(fxState),
-  initAsciiWordmark(fxState),
-  initWorkspaceSuite(fxState),
-  initAudioDeckPopover(fxState),
-  initScrollScrub(fxState),
-];
+  safeInit(initMicroSuite),
+  safeInit(initOrigamiBird),
+  safeInit(initLumaStage),
+  safeInit(initLiquidGlassFrames),
+  safeInit(initMiniKurv),
+  safeInit(initAsciiWordmark),
+  safeInit(initWorkspaceSuite),
+  safeInit(initAudioDeckPopover),
+  safeInit(initScrollScrub),
+].filter(Boolean);
 
 window.addEventListener('emef:motion', () => {
   const on = fxState.motion;

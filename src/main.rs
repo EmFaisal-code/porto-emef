@@ -96,7 +96,15 @@ fn build_site(dist: &Path) -> io::Result<()> {
     fs::write(img_dst.join("icon.svg"), render::ICON_SVG.as_bytes())?;
 
     let img_bytes = copy_dir_files(Path::new("static/img"), &img_dst)?;
-    let fx_js_bytes = copy_dir_files(Path::new("static/js"), &assets_dir.join("js"))?;
+    let js_dst = assets_dir.join("js");
+    let fx_js_bytes = copy_dir_files(Path::new("static/js"), &js_dst)?;
+    // Stamp content-hash ?v={fx_ver} onto every relative ES module import inside dist/assets/js/fx.js
+    // so browsers NEVER serve a stale cached sub-module (bird.js, audiodeck.js, etc.) after a deploy.
+    let fx_entry = js_dst.join("fx.js");
+    if let Ok(raw_fx) = fs::read_to_string(&fx_entry) {
+        let stamped = raw_fx.replace(".js';", &format!(".js?v={fx_ver}';"));
+        fs::write(&fx_entry, stamped.as_bytes())?;
+    }
     let song_bytes = copy_dir_files(Path::new("static/song"), &assets_dir.join("song"))?;
 
     let code_kb = (html.len() + css.len() + js.len() + fx_js_bytes as usize) as f64 / 1024.0;

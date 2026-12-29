@@ -11,7 +11,9 @@
 const DIGITS = '0123456789.:';
 
 export function initMicroSuite(state) {
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const finePointer =
+    window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches ||
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // --- 1. Split-Text Roll ---
   const rollTargets = Array.from(document.querySelectorAll('[data-roll]'));
