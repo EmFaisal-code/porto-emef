@@ -12,7 +12,7 @@ pub fn render_app_js() -> String {
   const STORAGE_KEY = 'emef-lang';
   const THEME_KEY = 'emef-theme';
   const MOTION_KEY = 'emef-motion';
-  let currentLang = 'id';
+  let currentLang = 'en';
   let currentToolIdx = 0;
 
   const docEl = document.documentElement;
@@ -123,6 +123,14 @@ pub fn render_app_js() -> String {
     document.querySelectorAll('[data-release-repo]').forEach((el) => {{
       if (dict.rel_btn_hint) el.setAttribute('title', dict.rel_btn_hint);
     }});
+    document.querySelectorAll('[data-zoom-index]').forEach((btn) => {{
+      const zIdx = parseInt(btn.getAttribute('data-zoom-index') || '0', 10);
+      const tItem = DATA.tools[zIdx];
+      if (!tItem) return;
+      btn.setAttribute('aria-label', (lang === 'en' ? 'Zoom screenshot: ' : 'Perbesar tangkapan layar ') + tItem.name);
+      const imgEl = btn.querySelector('img');
+      if (imgEl) imgEl.alt = lang === 'en' ? tItem.alt_en : tItem.alt_id;
+    }});
     syncThemeButtons();
     syncMotionButtons();
 
@@ -142,7 +150,7 @@ pub fn render_app_js() -> String {
 
   function syncThemeButtons() {{
     const dark = isDark();
-    const dict = DATA[currentLang] || DATA.id;
+    const dict = DATA[currentLang] || DATA.en;
     const label = dark ? dict.theme_to_light : dict.theme_to_dark;
     themeButtons.forEach((btn) => {{
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
@@ -155,7 +163,7 @@ pub fn render_app_js() -> String {
 
   function syncMotionButtons() {{
     const off = isMotionOff();
-    const dict = DATA[currentLang] || DATA.id;
+    const dict = DATA[currentLang] || DATA.en;
     const label = off ? dict.motion_to_on : dict.motion_to_off;
     const text = off ? dict.motion_label_off : dict.motion_label_on;
     motionButtons.forEach((btn) => {{
@@ -794,7 +802,7 @@ pub fn render_app_js() -> String {
   async function openReleaseModal(repo, triggerEl) {{
     if (!relModal) return;
     const tool = DATA.tools.find((t) => t.repo === repo) || DATA.tools[0];
-    const dict = DATA[currentLang] || DATA.id;
+    const dict = DATA[currentLang] || DATA.en;
     relReturnFocus = triggerEl || document.activeElement;
 
     if (relTitle) relTitle.textContent = tool.name + ' ' + tool.version;
@@ -809,7 +817,7 @@ pub fn render_app_js() -> String {
 
     const info = await fetchRepoRelease(tool.repo);
     if (relModal.hidden) return;
-    const dNow = DATA[currentLang] || DATA.id;
+    const dNow = DATA[currentLang] || DATA.en;
     if (info && info.tag) {{
       if (relTitle) relTitle.textContent = tool.name + ' ' + info.tag;
       if (relDate) relDate.textContent = info.date ? (dNow.rel_published + ': ' + formatIsoDate(info.date)) : '';
@@ -853,10 +861,10 @@ pub fn render_app_js() -> String {
     window.setTimeout(syncAllReleasesInBackground, 1000);
   }}
 
-  // Restore saved language preference
+  // Restore saved language preference (first visit stays English by default)
   try {{
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'id') {{
+    if ((saved === 'id' || saved === 'en') && saved !== currentLang) {{
       applyLang(saved);
     }}
   }} catch (_) {{}}

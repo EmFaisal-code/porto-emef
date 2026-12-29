@@ -174,8 +174,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("hero_h1_l3", "sendiri.", "myself."),
     (
         "hero_lead",
-        "Saya EmEF (Em Faisal), kreator konten video editing di TikTok @em.n.ef. Selain bikin editan, saya juga bikin aplikasi video AI dan ekstensi After Effects yang ringan buat dipakai harian.",
-        "I'm EmEF (Em Faisal), a video editing content creator on TikTok @em.n.ef. Between edits, I build lightweight local-AI video apps and After Effects extensions for daily timeline work."
+        "Aku EmEF (Em Faisal), kreator konten video editing di TikTok @em.n.ef. Selain bikin editan, aku juga bikin aplikasi video AI dan ekstensi After Effects yang ringan buat dipakai harian.",
+        "I'm EmEF (Em Faisal), a video editing content creator on TikTok @em.n.ef. Alongside making edits, I also build lightweight local-AI video apps and After Effects extensions for daily timeline work."
     ),
     ("hero_cta_primary", "Lihat Tools", "Browse Tools"),
     ("hero_cta_tiktok", "TikTok @em.n.ef", "TikTok @em.n.ef"),
@@ -257,8 +257,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("motiq_label", "Tools utama · Windows x64", "Flagship tool · Windows x64"),
     (
         "motiq_lead",
-        "Aplikasi video all-in-one berbasis Rust dengan AI lokal. Dipakai buat ngalusin gerakan klip anime atau 3D sampai 1000+ FPS, potong scene otomatis, buang deadframe, dan motong klip 4K langsung tanpa lag.",
-        "All-in-one Windows video app built with Rust and local AI. Smooth anime or 3D footage up to 1000+ FPS, split scenes automatically, strip deadframes, and cut 4K clips smoothly."
+        "Aplikasi video all-in-one berbasis Rust dengan AI lokal. Dipakai untuk menghaluskan gerakan klip anime atau 3D hingga ratusan sampai 1000+ FPS (tergantung GPU), pisah scene otomatis, buang deadframe, dan potong klip 4K langsung tanpa perlu tunggu konversi.",
+        "All-in-one Windows video app built with Rust and local AI. Smooth anime or 3D footage up to 1000+ FPS (depending on GPU), split scenes automatically, strip deadframes, and trim 4K clips directly without waiting for proxies."
     ),
     ("motiq_cta_dl", "Unduh Motiq", "Download Motiq"),
     ("motiq_cta_gh", "GitHub", "GitHub"),
@@ -270,14 +270,14 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ),
     (
         "motiq_flow_note",
-        "100% proses lokal di GPU komputer, tanpa upload cloud.",
-        "100% processed locally on your PC GPU, with no cloud upload."
+        "100% diproses lokal di GPU komputer tanpa upload cloud. Kecepatan proses dan target FPS menyesuaikan kemampuan GPU.",
+        "100% processed locally on your PC GPU with no cloud upload. Processing speed and target FPS depend on your GPU."
     ),
     ("mf_1_t", "AI Interpolate (hingga 1000+ FPS)", "AI Interpolate (up to 1000+ FPS)"),
     (
         "mf_1_d",
-        "Ubah klip 24 atau 30 fps jadi 60, 240, sampai 1000+ fps pakai AI lokal. Bisa antre banyak klip sekaligus dan lanjut lagi kalau sempat terhenti.",
-        "Turn 24 or 30 fps clips into 60, 240, or even 1000+ fps locally. Queue multiple videos at once and resume automatically if interrupted."
+        "Ubah klip 24 atau 30 fps jadi 60, 240, sampai 1000+ fps pakai AI lokal (kecepatan proses dan target FPS menyesuaikan kemampuan GPU). Bisa antre banyak klip sekaligus dan lanjut lagi kalau sempat terhenti.",
+        "Turn 24 or 30 fps clips into 60, 240, or 1000+ fps locally (processing speed and target FPS depend on your GPU). Queue multiple videos at once and resume automatically if interrupted."
     ),
     ("mf_2_t", "AI Upscale", "AI Upscale"),
     (
@@ -306,17 +306,17 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
 
     // Section 04: Tools Lain
     ("tools_label", "Tools & ekstensi lain", "More tools & extensions"),
-    ("tools_h2", "Tools lain buat bantu di timeline.", "More tools to speed up your timeline."),
+    ("tools_h2", "Tools lain yang kubuat untuk editing.", "Other tools I built for editing."),
     (
         "tools_lead",
-        "Dua ekstensi untuk Adobe After Effects dan satu aplikasi pengunduh video Windows. Semuanya saya pakai sendiri di proyek harian.",
-        "Two extensions for Adobe After Effects and one Windows media downloader. All built for and used in my own daily edits."
+        "Dua ekstensi untuk Adobe After Effects dan satu aplikasi Windows untuk mengunduh video. Semuanya berawal dari kebutuhan sendiri dan masih kupakai dalam pekerjaan sehari-hari.",
+        "Two extensions for Adobe After Effects and one Windows app for downloading video. Everything started from my own workflow needs and I still use them every day."
     ),
     ("schwi_meta", "Ekstensi Adobe After Effects", "Adobe After Effects Extension"),
     (
         "schwi_desc",
-        "Ekstensi all-in-one After Effects berbasis Rust dengan studio AI lokal dalam satu panel.",
-        "All-in-one After Effects extension powered by Rust with local AI studios inside one panel."
+        "Berbagai tools untuk After Effects dalam satu panel, mulai dari pengaturan audio dan animasi sampai fitur AI lokal yang bisa dijalankan langsung di PC.",
+        "A collection of After Effects tools in one panel, from audio and animation utilities to local AI features that run directly on your PC."
     ),
     ("sf_1", "Beat Sync & Marker otomatis", "Automatic Beat Sync & Markers"),
     ("sf_2", "Hapus background lokal (video/anime)", "Local background removal (video/anime)"),
@@ -327,8 +327,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("sf_7", "Preset Manager (.ffx) & Analytics", "Preset Manager (.ffx) & Activity Analytics"),
     (
         "schwi_note",
-        "Tersedia installer Windows 1-klik (Schwi-Setup.exe) dengan cek update otomatis.",
-        "Ships with a 1-click Windows installer (Schwi-Setup.exe) and automatic update checks."
+        "Untuk Windows, sudah tersedia installer. Cukup jalankan Schwi-Setup.exe untuk memasangnya. Update terbaru juga bisa dicek langsung dari aplikasi.",
+        "A Windows installer is ready to go. Just run Schwi-Setup.exe to install it, and you can check for the latest updates directly inside the app."
     ),
     ("schwi_cta_dl", "Unduh Schwi v2", "Download Schwi v2"),
     ("schwi_cta_gh", "GitHub", "GitHub"),
@@ -336,8 +336,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("kurv_meta", "Ekstensi Adobe After Effects · Rust", "Adobe After Effects Extension · Rust"),
     (
         "kurv_desc",
-        "Panel grafik kurva gerak, keyframe easing, dan Motion Lab buat After Effects.",
-        "Interactive motion curve graph, keyframe easing, and Motion Lab panel for After Effects."
+        "Tools untuk mengatur kurva gerakan dan easing keyframe di After Effects. Ada juga Motion Lab yang berisi berbagai preset animasi untuk teks dan objek.",
+        "Tools for shaping motion curves and keyframe easing in After Effects. It also includes Motion Lab with animation presets for text and objects."
     ),
     ("kf_1", "Bezier, Multi-Key, Value & Speed Graph", "Bezier, Multi-Key, Value & Speed Graph"),
     ("kf_2", "Kurva Elastic, Bounce, Wave & Ripple", "Parametric Elastic, Bounce, Wave & Ripple"),
@@ -348,8 +348,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("kf_7", "Pratinjau gerak langsung & 100 Undo", "Live motion preview & 100-step Undo"),
     (
         "kurv_note",
-        "Installer Windows 1-klik tanpa perlu salin folder manual, plus update otomatis.",
-        "1-click Windows installer with no manual folder copying, plus automatic GitHub updates."
+        "Kurv sudah tersedia dalam installer Windows. Tinggal jalankan installernya, tanpa perlu menyalin folder secara manual. Update juga tersedia langsung dari aplikasi.",
+        "Kurv ships with a Windows installer. Just run it without copying folders manually, and updates are also available directly from the app."
     ),
     ("kurv_cta_dl", "Unduh Kurv", "Download Kurv"),
     ("kurv_cta_gh", "GitHub Releases", "GitHub Releases"),
@@ -357,21 +357,21 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("sd_meta", "Aplikasi Windows + Ekstensi Chrome · Rust", "Windows App + Chrome Extension · Rust"),
     (
         "sd_desc",
-        "Aplikasi Windows berbasis Rust untuk unduh video & audio hingga 4K/8K tanpa iklan, lengkap dengan pemotong video langsung di timeline dan ekstensi Chrome pendamping.",
-        "Ad-free Rust Windows app to download video & audio up to 4K/8K, complete with an interactive timeline trimmer and companion Chrome extension."
+        "Aplikasi Windows untuk mengunduh video dan audio dari berbagai platform. Ada juga fitur untuk memotong video langsung di timeline dan ekstensi Chrome untuk mengambil link dari browser.",
+        "A Windows app for downloading video and audio from multiple platforms. It also includes a timeline video trimmer and a Chrome extension to grab links straight from your browser."
     ),
-    ("sdf_1_t", "4K/8K Multi-Platform", "4K/8K Multi-Platform"),
-    ("sdf_1_d", "YouTube, TikTok tanpa watermark, Instagram & link streaming web.", "YouTube, watermark-free TikTok, Instagram & web stream links."),
-    ("sdf_2_t", "Visual Video Trimmer", "Visual Video Trimmer"),
-    ("sdf_2_d", "Potong klip langsung di timeline, zoom, uji klip, multi-klip & video > 1 jam.", "Trim directly on the timeline with zoom, clip preview, multi-clip & >1 hr support."),
-    ("sdf_3_t", "Format Ramah Editor", "Editor-Friendly Formats"),
-    ("sdf_3_d", "MKV, MP4, H.264, AV1, ProRes 422, plus ekstrak audio MP3 320kbps & M4A.", "MKV, MP4, H.264, AV1, ProRes 422, plus MP3 320kbps & M4A extraction."),
-    ("sdf_4_t", "Antrean Paralel & Disk", "Parallel Queue & Disk Guard"),
-    ("sdf_4_d", "Pause/resume banyak unduhan sekaligus dengan proteksi ruang disk otomatis.", "Pause/resume multiple downloads with automatic disk space protection."),
+    ("sdf_1_t", "Unduh dari Berbagai Platform", "Download from Multiple Platforms"),
+    ("sdf_1_d", "Unduh video dari YouTube, TikTok tanpa watermark, Instagram, dan link streaming web.", "Download videos from YouTube, watermark-free TikTok, Instagram, and web stream links."),
+    ("sdf_2_t", "Potong Video Langsung", "Trim Video Directly"),
+    ("sdf_2_d", "Potong video lewat timeline, atur zoom, pilih bagian yang ingin disimpan, atau ambil beberapa klip sekaligus.", "Trim video on the timeline, adjust zoom, pick the section you want to keep, or grab multiple clips at once."),
+    ("sdf_3_t", "Format untuk Editing", "Editing-Ready Formats"),
+    ("sdf_3_d", "Mendukung MKV, MP4, H.264, AV1, ProRes 422, serta ekstrak audio MP3 dan M4A.", "Supports MKV, MP4, H.264, AV1, ProRes 422, plus MP3 and M4A audio extraction."),
+    ("sdf_4_t", "Unduh Banyak Video Sekaligus", "Download Multiple Videos at Once"),
+    ("sdf_4_d", "Jeda dan lanjutkan unduhan kapan saja, dengan perlindungan agar file tidak rusak.", "Pause and resume downloads anytime, with built-in safeguards so files don't get corrupted."),
     ("sdf_5_t", "Ekstensi Chrome", "Chrome Extension"),
-    ("sdf_5_d", "Tangkap link video dari tab browser & sinkronisasi cookies dalam 1 klik.", "Grab stream links from browser tabs & sync cookies in 1 click."),
-    ("sdf_6_t", "Riwayat Lengkap", "Complete History"),
-    ("sdf_6_d", "Cari, urutkan, putar, buka folder langsung, dan unduh ulang cepat.", "Search, sort, play, open folder directly, and re-download fast."),
+    ("sdf_5_d", "Tangkap link video dari tab browser dan sinkronisasi cookies dalam 1 klik.", "Grab video links from browser tabs and sync cookies in 1 click."),
+    ("sdf_6_t", "Riwayat Unduhan", "Download History"),
+    ("sdf_6_d", "Cari unduhan lama, putar kembali, buka folder, atau unduh ulang dengan cepat.", "Search past downloads, play them back, open the folder, or re-download quickly."),
     ("sd_cta_dl", "Unduh Studio Download", "Download Studio Download"),
     ("sd_cta_gh", "GitHub Releases", "GitHub Releases"),
 
@@ -379,20 +379,20 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("squad_label", "Komunitas Discord", "Discord Community"),
     (
         "squad_desc",
-        "Tempat ngumpul buat ngobrol soal editing, tukar preset, tanya-tanya soal tools, atau sekadar nongkrong santai bareng teman-teman kreator.",
-        "A hangout space to chat about editing, trade presets, ask about tools, or just relax with fellow creators."
+        "Tempat buat ngobrol soal editing, berbagi preset, saling bantu kalau ada masalah, atau sekadar ngobrol santai dengan kreator lain.",
+        "A place to chat about editing, share presets, help each other troubleshoot, or just hang out with other creators."
     ),
     ("squad_invite_label", "Tautan undangan server", "Server invite link"),
     ("squad_cta", "Gabung Discord Haru Squad", "Join Haru Squad Discord"),
 
     // Section 06: Kontak & Footer
     ("contact_label", "Kontak", "Contact"),
-    ("contact_h2_l1", "Mau kolab atau butuh", "Want to collab or need"),
-    ("contact_h2_l2", "bantuan soal tools?", "help with the tools?"),
+    ("contact_h2_l1", "Ada yang ingin", "Have something"),
+    ("contact_h2_l2", "ditanyakan?", "you want to ask?"),
     (
         "contact_lead",
-        "Kalau mau ajak kolaborasi konten, lapor bug, atau sekadar tanya soal instalasi Motiq, Schwi v2, Kurv, dan Studio Download, hubungi langsung lewat sini.",
-        "Reach out for content collabs, bug reports, or quick help setting up Motiq, Schwi v2, Kurv, and Studio Download."
+        "Kalau ingin mengajak kolaborasi, menemukan bug, atau butuh bantuan soal tools yang kubuat, kamu bisa menghubungiku lewat salah satu kontak di bawah ini.",
+        "If you'd like to collaborate, report a bug, or need help with any of the tools I built, you can reach me through any of the links below."
     ),
     ("contact_cta_email", "Kirim Email", "Send Email"),
     ("contact_cta_tiktok", "TikTok @em.n.ef", "TikTok @em.n.ef"),
@@ -403,10 +403,10 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("footer_top", "Atas", "Top"),
 ];
 
-pub fn text_id(key: &str) -> &'static str {
-    for (k, id, _) in COPY_PAIRS {
+pub fn text_en(key: &str) -> &'static str {
+    for (k, _, en) in COPY_PAIRS {
         if *k == key {
-            return id;
+            return en;
         }
     }
     panic!("Missing copy key: {key}");

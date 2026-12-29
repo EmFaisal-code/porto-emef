@@ -1,11 +1,11 @@
 {
-  "name": "EmEF (@em.n.ef) · Kreator Video & Pembuat Tools",
+  "name": "EmEF (@em.n.ef) · Video Creator & Toolmaker",
   "short_name": "EmEF",
-  "description": "Portofolio kreator video EmEF (@em.n.ef) dan tools editing lokal: Motiq, Schwi v2, Kurv, dan Studio Download.",
+  "description": "Portfolio of video creator EmEF (@em.n.ef) and local editing tools: Motiq, Schwi v2, Kurv, and Studio Download.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090E1C",
+  "background_color": "#ECE4D5",
   "theme_color": "#062B8A",
   "icons": [
     {

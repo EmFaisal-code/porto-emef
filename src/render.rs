@@ -1,7 +1,7 @@
 //! Semantic HTML5 renderer for the EmEF (@em.n.ef) creator portfolio.
 
 use crate::content::{
-    text_id as t, CLOUDFLARE_BEACON_TOKEN, GOATCOUNTER_SITE, HERO_TOOLS, SITE_URL,
+    text_en as t, CLOUDFLARE_BEACON_TOKEN, GOATCOUNTER_SITE, HERO_TOOLS, SITE_URL,
 };
 use crate::skyline::render_skyline_html;
 
@@ -13,13 +13,13 @@ pub const ICON_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 
 pub fn render_manifest_json() -> String {
     r##"{
-  "name": "EmEF (@em.n.ef) · Kreator Video & Pembuat Tools",
+  "name": "EmEF (@em.n.ef) · Video Creator & Toolmaker",
   "short_name": "EmEF",
-  "description": "Portofolio kreator video EmEF (@em.n.ef) dan tools editing lokal: Motiq, Schwi v2, Kurv, dan Studio Download.",
+  "description": "Portfolio of video creator EmEF (@em.n.ef) and local editing tools: Motiq, Schwi v2, Kurv, and Studio Download.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090E1C",
+  "background_color": "#ECE4D5",
   "theme_color": "#062B8A",
   "icons": [
     {
@@ -63,18 +63,18 @@ pub fn render_sitemap_xml() -> String {
 
 pub fn render_404_html() -> String {
     r##"<!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 · Halaman Tidak Ditemukan · EmEF</title>
+  <title>404 · Page Not Found · EmEF</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ECE4D5">
   <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('emef-theme');}catch(e){}if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'){d.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#090E1C';}})();</script>
+  <script>(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('emef-theme');}catch(e){}if(t==='dark'){d.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#090E1C';}})();</script>
   <style>
     :root { --bg:#ECE4D5; --card:#F5EFE4; --ink:#062B8A; --muted:#274388; --line:#CFC2AC; }
     html[data-theme="dark"] { --bg:#090E1C; --card:#10182C; --ink:#EFE8DA; --muted:#B7C4E0; --line:#223154; }
@@ -105,11 +105,11 @@ pub fn render_404_html() -> String {
 <body>
   <main>
     <p class="code">404 · EmEF (@em.n.ef)</p>
-    <h1>Halaman tidak ditemukan.</h1>
-    <p>Tautan yang kamu buka mungkin sudah berpindah atau salah ketik. Kamu bisa kembali ke halaman utama atau langsung buka rilis tools di GitHub.</p>
+    <h1>Page not found.</h1>
+    <p>The link you opened may have moved or been mistyped. You can head back to the home page or browse tool releases directly on GitHub.</p>
     <div class="actions">
-      <a class="primary" href="./">Kembali ke Beranda</a>
-      <a class="outline" href="https://github.com/EmFaisal-code" target="_blank" rel="noopener noreferrer">Lihat GitHub</a>
+      <a class="primary" href="./">Back to Home</a>
+      <a class="outline" href="https://github.com/EmFaisal-code" target="_blank" rel="noopener noreferrer">View GitHub</a>
     </div>
   </main>
 </body>
@@ -171,29 +171,29 @@ pub fn render_index_html() -> String {
             idx = idx,
             num = tool.index,
             short_name = tool.short_name,
-            card_sub = tool.card_sub_id,
+            card_sub = tool.card_sub_en,
         ));
     }
 
     format!(
         r##"<!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{doc_title}</title>
-  <meta name="description" content="Portofolio kreator video EmEF (@em.n.ef): Motiq v1.3.3, Schwi v2 v3.2.1, Kurv v1.0.1, Studio Download v2.0, dan komunitas Haru Squad.">
+  <meta name="description" content="Portfolio of video creator EmEF (@em.n.ef): Motiq v1.3.3, Schwi v2 v3.2.1, Kurv v1.0.1, Studio Download v2.0, and the Haru Squad community.">
   <meta name="author" content="EmEF (Em Faisal)">
   <meta name="theme-color" content="#ECE4D5">
 
   <meta property="og:type" content="website">
 {og_url_tag}
-  <meta property="og:title" content="EmEF (@em.n.ef) · Kreator Video &amp; Pembuat Tools">
-  <meta property="og:description" content="Konten edit video di TikTok @em.n.ef dan tools editing lokal: Motiq, Schwi v2, Kurv, dan Studio Download.">
+  <meta property="og:title" content="EmEF (@em.n.ef) · Video Creator &amp; Toolmaker">
+  <meta property="og:description" content="Video edits on TikTok @em.n.ef and local editing tools: Motiq, Schwi v2, Kurv, and Studio Download.">
   <meta property="og:image" content="{og_img_url}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portofolio EmEF (@em.n.ef) dengan tampilan Motiq dan latar city skyline">
+  <meta property="og:image:alt" content="EmEF (@em.n.ef) portfolio showcasing Motiq over a city skyline backdrop">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{og_img_url}">
 
@@ -209,7 +209,7 @@ pub fn render_index_html() -> String {
 {analytics_tag}
 
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"EmEF (Em Faisal)","alternateName":"@em.n.ef","sameAs":["https://www.tiktok.com/@em.n.ef","https://github.com/EmFaisal-code","https://discord.gg/ezgQHaHWdf","https://payhip.com/EmEF"]}}</script>
-  <script>(function(){{var d=document.documentElement;d.classList.add('js-ready');var t=null,m=null;try{{t=localStorage.getItem('emef-theme');m=localStorage.getItem('emef-motion');}}catch(e){{}}if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){{t='dark';}}if(t==='dark'){{d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){{d.dataset.motion='off';d.classList.add('enter-done');}}else{{setTimeout(function(){{d.classList.add('enter-done');}},900);}}}})();</script>
+  <script>(function(){{var d=document.documentElement;d.classList.add('js-ready');var t=null,m=null;try{{t=localStorage.getItem('emef-theme');m=localStorage.getItem('emef-motion');}}catch(e){{}}if(t==='dark'){{d.dataset.theme='dark';var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content='#090E1C';}}if(m==='off'||(!m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){{d.dataset.motion='off';d.classList.add('enter-done');}}else{{setTimeout(function(){{d.classList.add('enter-done');}},900);}}}})();</script>
 </head>
 <body id="top">
 {skyline_html}
@@ -220,12 +220,12 @@ pub fn render_index_html() -> String {
   <header class="site-header">
     <div class="glass-nav">
       <span class="nav-progress" id="nav-progress" aria-hidden="true"></span>
-      <a class="brand" href="#top" aria-label="EmEF Beranda">
+      <a class="brand" href="#top" aria-label="EmEF Home">
         <span class="brand-word">EmEF</span>
         <span class="brand-handle">@em.n.ef</span>
       </a>
 
-      <nav class="primary-nav" aria-label="Navigasi utama">
+      <nav class="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="#karya" data-nav="karya" data-i18n="nav_karya">{nav_karya}</a>
         <a class="nav-link" href="#tentang" data-nav="tentang" data-i18n="nav_tentang">{nav_tentang}</a>
         <a class="nav-link" href="#motiq" data-nav="motiq" data-i18n="nav_motiq">{nav_motiq}</a>
@@ -256,9 +256,9 @@ pub fn render_index_html() -> String {
           </svg>
         </button>
 
-        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
-          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <div class="lang-switch" role="group" aria-label="Choose language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
         </div>
 
         <a class="btn btn-primary btn-nav" href="#motiq" data-i18n="nav_cta">{nav_cta}</a>
@@ -273,7 +273,7 @@ pub fn render_index_html() -> String {
   <!-- Accessible Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
-    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <div class="drawer-head">
         <span class="brand-word">EmEF</span>
         <button type="button" class="drawer-close" id="drawer-close" aria-label="{menu_close}">
@@ -282,7 +282,7 @@ pub fn render_index_html() -> String {
           </svg>
         </button>
       </div>
-      <nav class="drawer-links" aria-label="Menu mobile">
+      <nav class="drawer-links" aria-label="Mobile menu">
         <a href="#karya" class="drawer-link" data-i18n="nav_karya">{nav_karya}</a>
         <a href="#tentang" class="drawer-link" data-i18n="nav_tentang">{nav_tentang}</a>
         <a href="#motiq" class="drawer-link" data-i18n="nav_motiq">{nav_motiq}</a>
@@ -305,9 +305,9 @@ pub fn render_index_html() -> String {
           <span class="motion-drawer-text" data-motion-label>{motion_label_on}</span>
         </button>
         <div class="drawer-controls">
-          <div class="lang-switch lang-switch--drawer" role="group" aria-label="Pilih bahasa">
-            <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <div class="lang-switch lang-switch--drawer" role="group" aria-label="Choose language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
           </div>
           <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="{theme_to_dark}">
             <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -342,7 +342,7 @@ pub fn render_index_html() -> String {
             <a class="btn btn-outline" href="https://www.tiktok.com/@em.n.ef" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_tiktok">{hero_cta_tiktok}</a>
           </div>
 
-          <div class="hero-links enter-fade" aria-label="Tautan cepat">
+          <div class="hero-links enter-fade" aria-label="Quick links">
             <a class="inline-link" href="https://github.com/EmFaisal-code" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="inline-link" href="https://discord.gg/ezgQHaHWdf" target="_blank" rel="noopener noreferrer">Haru Squad</a>
             <a class="inline-link" href="#kontak" data-i18n="nav_kontak">{nav_kontak}</a>
@@ -364,7 +364,7 @@ pub fn render_index_html() -> String {
             </div>
 
             <div class="stage-viewport" id="hero-stage-panel" role="tabpanel" aria-labelledby="tab-motiq">
-              <button type="button" class="zoom-trigger zoom-trigger--stage" id="stage-zoom-btn" data-zoom-current aria-label="Perbesar tangkapan layar Motiq">
+              <button type="button" class="zoom-trigger zoom-trigger--stage" id="stage-zoom-btn" data-zoom-current aria-label="Zoom screenshot: Motiq">
                 <img
                   id="stage-img"
                   class="stage-img"
@@ -389,7 +389,7 @@ pub fn render_index_html() -> String {
           </div>
 
           <!-- Separated 4-Card Switcher Strip below the dark monitor (Glass Surface 2 of 2 on active card) -->
-          <div class="hero-dock" role="tablist" aria-label="Pilih pratinjau tools">
+          <div class="hero-dock" role="tablist" aria-label="Choose tool preview">
             {hero_tabs_html}
           </div>
         </div>
@@ -563,10 +563,10 @@ pub fn render_index_html() -> String {
 
             <div class="tool-card-body">
               <div class="tool-bezel tool-bezel--portrait">
-                <button type="button" class="zoom-trigger" data-zoom-index="1" aria-label="Perbesar tangkapan layar Schwi v2">
+                <button type="button" class="zoom-trigger" data-zoom-index="1" aria-label="Zoom screenshot: Schwi v2">
                   <img
                     src="assets/img/schwi-v2-tools.webp"
-                    alt="Antarmuka panel ekstensi Schwi v2 di Adobe After Effects"
+                    alt="Schwi v2 v3.2.1 extension panel inside Adobe After Effects"
                     width="580"
                     height="712"
                     decoding="async"
@@ -611,10 +611,10 @@ pub fn render_index_html() -> String {
 
             <div class="tool-card-body">
               <div class="tool-bezel tool-bezel--kurv">
-                <button type="button" class="zoom-trigger" data-zoom-index="2" aria-label="Perbesar tangkapan layar Kurv">
+                <button type="button" class="zoom-trigger" data-zoom-index="2" aria-label="Zoom screenshot: Kurv">
                   <img
                     src="assets/img/kurv-parametric-curves.webp"
-                    alt="Editor kurva parametrik pada ekstensi Kurv v1.0.1"
+                    alt="Elastic parametric curve editor in Kurv v1.0.1 extension"
                     width="573"
                     height="814"
                     decoding="async"
@@ -654,10 +654,10 @@ pub fn render_index_html() -> String {
         <!-- Studio Download v2.0 (Full-Width Horizontal Showcase) -->
         <article class="tool-wide" id="studio-download" data-reveal>
           <div class="tool-bezel tool-bezel--landscape">
-            <button type="button" class="zoom-trigger" data-zoom-index="3" aria-label="Perbesar tangkapan layar Studio Download">
+            <button type="button" class="zoom-trigger" data-zoom-index="3" aria-label="Zoom screenshot: Studio Download">
               <img
                 src="assets/img/studio-download-analyzer.webp"
-                alt="Tampilan pemilih format dan resolusi pada Studio Download v2.0"
+                alt="Format and resolution analyzer matrix in Studio Download v2.0"
                 width="1360"
                 height="1011"
                 decoding="async"
@@ -798,7 +798,7 @@ pub fn render_index_html() -> String {
 
       <div class="footer-bar">
         <p class="footer-copy">&copy; 2026 EmEF (Em Faisal)</p>
-        <nav class="footer-nav" aria-label="Navigasi bawah">
+        <nav class="footer-nav" aria-label="Footer navigation">
           <a href="#karya" data-i18n="nav_karya">{nav_karya}</a>
           <a href="#tentang" data-i18n="nav_tentang">{nav_tentang}</a>
           <a href="#motiq" data-i18n="nav_motiq">{nav_motiq}</a>
@@ -879,14 +879,14 @@ pub fn render_index_html() -> String {
         skyline_html = skyline_html,
         analytics_tag = analytics_tag,
         hero_img = motiq.img,
-        hero_alt = motiq.alt_id,
+        hero_alt = motiq.alt_en,
         hero_w = motiq.width,
         hero_h = motiq.height,
         motiq_name = motiq.name,
         motiq_ver = motiq.version,
-        motiq_sub = motiq.subtitle_id,
-        motiq_plat = motiq.platform_id,
-        motiq_specs = motiq.foot_specs_id,
+        motiq_sub = motiq.subtitle_en,
+        motiq_plat = motiq.platform_en,
+        motiq_specs = motiq.foot_specs_en,
         hero_tabs_html = hero_tabs_html,
         skip_link = t("skip_link"),
         nav_karya = t("nav_karya"),
