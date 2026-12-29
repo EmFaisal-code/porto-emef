@@ -13,7 +13,7 @@ export function initWorkspaceSuite(state) {
   const galNext = document.getElementById('tgal-next');
   const galCount = document.getElementById('tgal-count');
 
-  let gPos = 0, gTarget = 0, gVel = 0;
+  let gPos = galCards.length === 3 ? 1 : 0, gTarget = gPos, gVel = 0;
   let gDrag = false, gStartX = 0, gStartPos = 0, gLastX = 0, gMoved = 0;
   let gRaf = 0, gLastT = performance.now();
 

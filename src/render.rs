@@ -731,21 +731,17 @@ pub fn render_index_html(css_ver: &str, js_ver: &str, fx_ver: &str) -> String {
         <!-- Momentum 3D Curved Gallery (0 WebGL · Drag Inertia + Velocity Skew) -->
         <div class="tgal-wrap" data-reveal>
           <div class="tgal-stage" id="tools-gal-stage" tabindex="0" aria-label="3D curved tools showcase, drag or use arrow keys">
-            <a class="tgal-card" href="#motiq">
-              <img src="assets/img/motiq-detect-frame.webp" alt="Motiq v1.3.3" width="2069" height="1333" loading="lazy" decoding="async">
-              <span class="tgal-cap"><span class="tgal-num">01 · v1.3.3</span><strong>Motiq</strong></span>
-            </a>
             <a class="tgal-card" href="#schwi">
               <img src="assets/img/schwi-v2-tools.webp" alt="Schwi v2 v3.2.1" width="580" height="712" loading="lazy" decoding="async">
-              <span class="tgal-cap"><span class="tgal-num">02 · v3.2.1</span><strong>Schwi v2</strong></span>
+              <span class="tgal-cap"><span class="tgal-num">01 · v3.2.1</span><strong>Schwi v2</strong></span>
             </a>
             <a class="tgal-card" href="#kurv">
               <img src="assets/img/kurv-parametric-curves.webp" alt="Kurv v1.0.1" width="573" height="814" loading="lazy" decoding="async">
-              <span class="tgal-cap"><span class="tgal-num">03 · v1.0.1</span><strong>Kurv</strong></span>
+              <span class="tgal-cap"><span class="tgal-num">02 · v1.0.1</span><strong>Kurv</strong></span>
             </a>
             <a class="tgal-card" href="#studio-download">
               <img src="assets/img/studio-download-analyzer.webp" alt="Studio Download v2.0" width="1360" height="1011" loading="lazy" decoding="async">
-              <span class="tgal-cap"><span class="tgal-num">04 · v2.0</span><strong>Studio Download</strong></span>
+              <span class="tgal-cap"><span class="tgal-num">03 · v2.0</span><strong>Studio Download</strong></span>
             </a>
           </div>
           <div class="tgal-bar">
@@ -753,7 +749,7 @@ pub fn render_index_html(css_ver: &str, js_ver: &str, fx_ver: &str) -> String {
               <button type="button" class="tgal-btn" id="tgal-prev" aria-label="Previous tool">←</button>
               <button type="button" class="tgal-btn" id="tgal-next" aria-label="Next tool">→</button>
             </div>
-            <span class="tgal-count" id="tgal-count">01 / 04</span>
+            <span class="tgal-count" id="tgal-count">02 / 03</span>
           </div>
         </div>
 

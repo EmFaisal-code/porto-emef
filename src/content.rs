@@ -50,8 +50,8 @@ pub const HERO_TOOLS: &[ToolPreview] = &[
         subtitle_en: "Detect Frame & ROI",
         platform_id: "RUST + AI LOKAL · WINDOWS x64",
         platform_en: "RUST + LOCAL AI · WINDOWS x64",
-        foot_specs_id: "AI Interpolate 1000+ FPS · AI Upscale · Scene Split 2D/3D · Clip Cutter",
-        foot_specs_en: "AI Interpolate 1000+ FPS · AI Upscale · Scene Split 2D/3D · Clip Cutter",
+        foot_specs_id: "AI Interpolate · AI Upscale · Scene Split 2D/3D · Clip Cutter",
+        foot_specs_en: "AI Interpolate · AI Upscale · Scene Split 2D/3D · Clip Cutter",
         img: "assets/img/motiq-detect-frame.webp",
         width: 2069,
         height: 1333,
@@ -122,8 +122,8 @@ pub const HERO_TOOLS: &[ToolPreview] = &[
         subtitle_en: "4K/8K Format Analyzer",
         platform_id: "RUST · WINDOWS + CHROME",
         platform_en: "RUST · WINDOWS + CHROME",
-        foot_specs_id: "4K/8K Multi-Platform · Visual Video Trimmer · ProRes 422 · Ekstensi Chrome",
-        foot_specs_en: "4K/8K Multi-Platform · Visual Video Trimmer · ProRes 422 · Chrome Extension",
+        foot_specs_id: "Multi-Platform · Potong Video · ProRes 422 · Ekstensi Chrome",
+        foot_specs_en: "Multi-Platform · Video Trimmer · ProRes 422 · Chrome Extension",
         img: "assets/img/studio-download-analyzer.webp",
         width: 1360,
         height: 1011,
@@ -233,7 +233,7 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
         "Awalnya semua itu kubuat untuk kebutuhan sendiri. Tapi setelah beberapa tools selesai dan cukup nyaman dipakai, rasanya sayang kalau cuma kusimpan sendiri. Jadi, aku memutuskan untuk membagikannya di sini. Semoga bisa membantu editor lain juga.",
         "At first I built everything purely for my own workflow. Once a few tools felt solid and comfortable to use, it felt like a waste to keep them private, so I decided to share them here in case they help other editors too."
     ),
-    ("about_right_label", "Hal yang penting saat aku bikin tools", "What matters when I build tools"),
+    ("about_right_label", "Hal yang penting saat aku bikin tools", "What I keep in mind when building tools"),
     ("prin_1_t", "Dibuat karena memang dibutuhkan", "Built out of real need"),
     (
         "prin_1_d",
@@ -249,35 +249,35 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
     ("prin_3_t", "Nggak perlu repot memasang", "No setup hassle"),
     (
         "prin_3_d",
-        "Tools tersedia dalam bentuk installer Windows maupun versi portable. Kalau ada pembaruan, versi terbaru dan perubahannya bisa dilihat langsung melalui GitHub.",
-        "Tools come as 1-click Windows installers or portable builds, and you can check new releases and changelogs straight on GitHub."
+        "Tools tersedia dalam bentuk installer Windows maupun versi portable, jadi bisa langsung dipakai tanpa repot mengatur manual. Update dan catatan perubahannya tersedia di GitHub.",
+        "Each tool comes with a Windows installer or portable version, so you can get started without setting things up manually. Release updates and changelogs are available on GitHub."
     ),
 
     // Section 03: Motiq
     ("motiq_label", "Tools utama · Windows x64", "Flagship tool · Windows x64"),
     (
         "motiq_lead",
-        "Aplikasi video all-in-one berbasis Rust dengan AI lokal. Dipakai untuk menghaluskan gerakan klip anime atau 3D hingga ratusan sampai 1000+ FPS (tergantung GPU), pisah scene otomatis, buang deadframe, dan potong klip 4K langsung tanpa perlu tunggu konversi.",
-        "All-in-one Windows video app built with Rust and local AI. Smooth anime or 3D footage up to 1000+ FPS (depending on GPU), split scenes automatically, strip deadframes, and trim 4K clips directly without waiting for proxies."
+        "Aplikasi video all-in-one berbasis Rust dengan AI lokal. Dipakai untuk menginterpolasi klip anime atau 3D ke frame rate tinggi sampai 1000+ FPS untuk slow-motion halus (waktu proses dan target maksimal menyesuaikan GPU), pisah scene otomatis, buang deadframe, dan potong klip 4K langsung tanpa perlu tunggu konversi.",
+        "All-in-one Windows video app built with Rust and local AI. Interpolate 24/30 fps anime or 3D footage to high frame rates like 60, 240, or even 1000+ FPS for smooth slow-motion (render time and achievable target depend on your GPU), split scenes automatically, remove deadframes, and trim 4K clips directly without waiting for proxies."
     ),
     ("motiq_cta_dl", "Unduh Motiq", "Download Motiq"),
     ("motiq_cta_gh", "GitHub", "GitHub"),
     ("motiq_flow_label", "Alur kerja di dalam Motiq", "Workflow inside Motiq"),
     (
         "motiq_flow_steps",
-        "Potong klip 4K · Pisah scene otomatis · Buang deadframe · AI Interpolate (hingga 1000+ FPS) · AI Upscale",
-        "Cut 4K clips · Auto scene split · Remove deadframes · AI Interpolate (up to 1000+ FPS) · AI Upscale"
+        "Potong klip 4K · Pisah scene otomatis · Buang deadframe · AI Interpolate (output hingga 1000+ FPS) · AI Upscale",
+        "Cut 4K clips · Auto scene split · Remove deadframes · AI Interpolate (output up to 1000+ FPS) · AI Upscale"
     ),
     (
         "motiq_flow_note",
-        "100% diproses lokal di GPU komputer tanpa upload cloud. Kecepatan proses dan target FPS menyesuaikan kemampuan GPU.",
-        "100% processed locally on your PC GPU with no cloud upload. Processing speed and target FPS depend on your GPU."
+        "100% diproses lokal di PC tanpa upload cloud. Waktu proses dan target frame rate output menyesuaikan kemampuan GPU.",
+        "100% processed locally on your PC with no cloud upload. Render speed and target output frame rate depend on your GPU."
     ),
-    ("mf_1_t", "AI Interpolate (hingga 1000+ FPS)", "AI Interpolate (up to 1000+ FPS)"),
+    ("mf_1_t", "AI Interpolate (output hingga 1000+ FPS)", "AI Interpolate (output up to 1000+ FPS)"),
     (
         "mf_1_d",
-        "Ubah klip 24 atau 30 fps jadi 60, 240, sampai 1000+ fps pakai AI lokal (kecepatan proses dan target FPS menyesuaikan kemampuan GPU). Bisa antre banyak klip sekaligus dan lanjut lagi kalau sempat terhenti.",
-        "Turn 24 or 30 fps clips into 60, 240, or 1000+ fps locally (processing speed and target FPS depend on your GPU). Queue multiple videos at once and resume automatically if interrupted."
+        "Interpolasi klip 24 atau 30 fps ke frame rate output 60, 240, hingga 1000+ fps untuk slow-motion halus secara lokal (waktu proses dan target maksimal menyesuaikan GPU). Bisa antre banyak klip sekaligus dan lanjut lagi kalau sempat terhenti.",
+        "Interpolate 24 or 30 fps clips to 60, 240, or 1000+ fps output for smooth slow-motion locally (render time and achievable target depend on your GPU). Queue multiple videos at once and resume automatically if interrupted."
     ),
     ("mf_2_t", "AI Upscale", "AI Upscale"),
     (
@@ -306,11 +306,11 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
 
     // Section 04: Tools Lain
     ("tools_label", "Tools & ekstensi lain", "More tools & extensions"),
-    ("tools_h2", "Tools lain yang kubuat untuk editing.", "Other tools I built for editing."),
+    ("tools_h2", "Tools lain yang kubuat untuk editing.", "More tools for editing."),
     (
         "tools_lead",
-        "Dua ekstensi untuk Adobe After Effects dan satu aplikasi Windows untuk mengunduh video. Semuanya berawal dari kebutuhan sendiri dan masih kupakai dalam pekerjaan sehari-hari.",
-        "Two extensions for Adobe After Effects and one Windows app for downloading video. Everything started from my own workflow needs and I still use them every day."
+        "Selain Motiq, aku juga membuat dua ekstensi untuk Adobe After Effects dan satu aplikasi Windows untuk mengunduh video. Semuanya berawal dari masalah yang kutemui sendiri dan masih kupakai setiap hari.",
+        "Alongside Motiq, I also build two After Effects extensions and a Windows app for downloading video. These tools started as solutions to problems I ran into myself and I still use them every day."
     ),
     ("schwi_meta", "Ekstensi Adobe After Effects", "Adobe After Effects Extension"),
     (
@@ -408,8 +408,8 @@ pub const COPY_PAIRS: &[(&str, &str, &str)] = &[
 
     // Section 06: Kontak & Footer
     ("contact_label", "Kontak", "Contact"),
-    ("contact_h2_l1", "Ada yang ingin", "Have something"),
-    ("contact_h2_l2", "ditanyakan?", "you want to ask?"),
+    ("contact_h2_l1", "Ada yang ingin", "Got a"),
+    ("contact_h2_l2", "ditanyakan?", "question?"),
     (
         "contact_lead",
         "Kalau ingin mengajak kolaborasi, menemukan bug, atau butuh bantuan soal tools yang kubuat, kamu bisa menghubungiku lewat salah satu kontak di bawah ini.",
