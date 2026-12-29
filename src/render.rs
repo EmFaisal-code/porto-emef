@@ -131,7 +131,7 @@ fn render_analytics_head_tag() -> String {
     String::new()
 }
 
-pub fn render_index_html() -> String {
+pub fn render_index_html(css_ver: &str, js_ver: &str, fx_ver: &str) -> String {
     let motiq = &HERO_TOOLS[0];
     let analytics_tag = render_analytics_head_tag();
     let (canonical_tag, og_url_tag, og_img_url) = match SITE_URL {
@@ -203,7 +203,7 @@ pub fn render_index_html() -> String {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..125,500..900&family=Barlow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="{hero_img}" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v={css_ver}">
 {analytics_tag}
 
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"EmEF (Em Faisal)","alternateName":"@em.n.ef","sameAs":["https://www.tiktok.com/@em.n.ef","https://github.com/EmFaisal-code","https://discord.gg/ezgQHaHWdf","https://payhip.com/EmEF"]}}</script>
@@ -1141,11 +1141,14 @@ pub fn render_index_html() -> String {
   <!-- Precision Video-Editor Keyframe Reticle Cursor (Desktop fine pointer only, zero idle CPU) -->
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-  <script src="assets/app.js" defer></script>
-  <script type="module" src="assets/js/fx.js"></script>
+  <script src="assets/app.js?v={js_ver}" defer></script>
+  <script type="module" src="assets/js/fx.js?v={fx_ver}"></script>
 </body>
 </html>
 "##,
+        css_ver = css_ver,
+        js_ver = js_ver,
+        fx_ver = fx_ver,
         doc_title = t("doc_title"),
         og_url_tag = og_url_tag,
         og_img_url = og_img_url,

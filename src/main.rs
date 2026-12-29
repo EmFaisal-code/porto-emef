@@ -39,18 +39,52 @@ fn copy_dir_files(src: &Path, dst: &Path) -> io::Result<u64> {
     Ok(total)
 }
 
+fn fnv1a_hash(mut hash: u64, bytes: &[u8]) -> u64 {
+    for &b in bytes {
+        hash ^= b as u64;
+        hash = hash.wrapping_mul(0x100000001b3);
+    }
+    hash
+}
+
+fn hash_bytes_hex(bytes: &[u8]) -> String {
+    let h = fnv1a_hash(0xcbf29ce484222325, bytes);
+    format!("{:08x}", (h ^ (h >> 32)) as u32)
+}
+
+fn hash_dir_hex(dir: &Path) -> io::Result<String> {
+    let mut h: u64 = 0xcbf29ce484222325;
+    if dir.exists() {
+        let mut names: Vec<std::path::PathBuf> = fs::read_dir(dir)?
+            .filter_map(|e| e.ok().map(|x| x.path()))
+            .filter(|p| p.is_file())
+            .collect();
+        names.sort();
+        for p in names {
+            if let Ok(data) = fs::read(&p) {
+                h = fnv1a_hash(h, &data);
+            }
+        }
+    }
+    Ok(format!("{:08x}", (h ^ (h >> 32)) as u32))
+}
+
 fn build_site(dist: &Path) -> io::Result<()> {
     let assets_dir = dist.join("assets");
     let img_dst = assets_dir.join("img");
     fs::create_dir_all(&img_dst)?;
 
-    let html = render::render_index_html();
+    let css = styles::STYLE_CSS;
+    let js = script::render_app_js();
+    let css_ver = hash_bytes_hex(css.as_bytes());
+    let js_ver = hash_bytes_hex(js.as_bytes());
+    let fx_ver = hash_dir_hex(Path::new("static/js"))?;
+
+    let html = render::render_index_html(&css_ver, &js_ver, &fx_ver);
     let html_404 = render::render_404_html();
     let manifest = render::render_manifest_json();
     let robots = render::render_robots_txt();
     let sitemap = render::render_sitemap_xml();
-    let css = styles::STYLE_CSS;
-    let js = script::render_app_js();
 
     fs::write(dist.join("index.html"), html.as_bytes())?;
     fs::write(dist.join("404.html"), html_404.as_bytes())?;

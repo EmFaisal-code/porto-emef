@@ -2567,16 +2567,16 @@ a.contact-row:hover .ext-arrow {
   }
   .glass-nav {
     width: calc(100% - 24px);
-    height: 60px;
-    padding: 0 7px 0 14px;
-    gap: 8px;
+    height: 58px;
+    padding: 0 7px 0 13px;
+    gap: 6px;
     border-radius: 15px;
   }
   .brand-word {
-    font-size: 1.32rem;
+    font-size: 20px;
   }
   .nav-actions {
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
   .nav-actions .lang-switch {
@@ -2584,10 +2584,10 @@ a.contact-row:hover .ext-arrow {
     gap: 2px;
   }
   .nav-actions .lang-btn {
-    min-width: 34px;
+    min-width: 32px;
     height: 44px;
-    padding: 0 7px;
-    font-size: 0.76rem;
+    padding: 0 6px;
+    font-size: 12px;
   }
   .brand-handle,
   .motion-btn--nav {
@@ -4521,7 +4521,7 @@ body.has-audio-dock {
     padding-bottom: 184px;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 340px) {
   .nav-actions .lang-switch {
     display: none;
   }
