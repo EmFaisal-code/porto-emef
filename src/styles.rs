@@ -854,12 +854,14 @@ html[data-theme="dark"] .theme-btn .icon-sun {
   z-index: 1;
   width: min(320px, 86vw);
   height: 100%;
+  overflow-y: auto;
   background: var(--sand);
   border-left: 1px solid var(--hairline);
   padding: 20px 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 20px;
   animation: slide-in-right 220ms var(--ease-enter);
 }
 
@@ -2569,6 +2571,30 @@ a.contact-row:hover .ext-arrow {
   .site-header {
     top: 12px;
   }
+  .glass-nav {
+    width: calc(100% - 24px);
+    height: 60px;
+    padding: 0 7px 0 14px;
+    gap: 8px;
+    border-radius: 15px;
+  }
+  .brand-word {
+    font-size: 1.32rem;
+  }
+  .nav-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .nav-actions .lang-switch {
+    padding: 2px;
+    gap: 2px;
+  }
+  .nav-actions .lang-btn {
+    min-width: 34px;
+    height: 44px;
+    padding: 0 7px;
+    font-size: 0.76rem;
+  }
   .brand-handle,
   .motion-btn--nav {
     display: none;
@@ -2605,6 +2631,20 @@ a.contact-row:hover .ext-arrow {
   .tool-wide {
     padding: 20px;
   }
+  .tool-card-top:has(.kurv-top-right) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .kurv-top-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .kurv-mode-btn {
+    white-space: nowrap;
+    font-size: 0.74rem;
+    padding: 0 10px;
+  }
   .tool-card-body {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -2618,8 +2658,11 @@ a.contact-row:hover .ext-arrow {
     grid-template-columns: 1fr;
   }
   .contact-row {
-    grid-template-columns: 70px minmax(0, 1fr) auto;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
     gap: 8px 10px;
+  }
+  .contact-val {
+    overflow-wrap: anywhere;
   }
   .wordmark-meta {
     text-align: left;
@@ -4412,6 +4455,14 @@ html[data-motion="off"] .audio-popover.is-playing .audio-eq-mini span {
     left: 12px;
     right: 12px;
     width: auto;
+    max-height: calc(100svh - 86px);
+    overflow-y: auto;
+  }
+  .audio-wave-box {
+    height: 70px;
+  }
+  .audio-playlist {
+    max-height: 152px;
   }
   .audio-icon-btn,
   .audio-play-btn,
@@ -4462,6 +4513,23 @@ html[data-motion="off"] .audio-popover.is-playing .audio-eq-mini span {
   .beat-viz-btn {
     min-height: 44px;
     padding: 0 10px;
+  }
+  .tgal-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+body.has-audio-dock {
+  padding-bottom: 152px;
+}
+@media (max-width: 720px) {
+  body.has-audio-dock {
+    padding-bottom: 184px;
+  }
+}
+@media (max-width: 355px) {
+  .nav-actions .lang-switch {
+    display: none;
   }
 }
 html[data-motion="off"] .beat-viz-dock {

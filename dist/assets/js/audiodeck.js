@@ -279,6 +279,7 @@ export function initAudioDeckPopover(state) {
   function showDock(on) {
     if (!dockEl) return;
     clearTimeout(dockHideTimer);
+    document.body.classList.toggle('has-audio-dock', !!on);
     if (on) {
       dockEl.hidden = false;
       void dockEl.offsetWidth;
